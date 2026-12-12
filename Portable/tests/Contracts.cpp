@@ -315,7 +315,7 @@ int main() {
         std::vector<std::string> all(argv, argv + argc);
         auto has = [&](const std::string &v) { return std::find(all.begin(), all.end(), v) != all.end(); };
         assert(has("ios-baseband.imsi=001011234567890") && has("ios-baseband.iccid=89001011234567890121"));
-        assert(has("ios-baseband.carrier=Light Touch") && has("ios-baseband.mcc-mnc=00101"));
+        assert(has("ios-baseband.carrier=Chestnut") && has("ios-baseband.mcc-mnc=00101"));
         assert(has("ios-baseband.registered=on") && has("ios-baseband.sim-present=on"));
         assert(has("ios-baseband.signal-dbm=-63"));
         // The position is the app's (Settings > Location), written by the runtime once the engine is ready.
@@ -524,7 +524,7 @@ int main() {
         assert(lt_library_move(l, c.c_str(), 1, &e) == LT_OK);
         assert(listed()[1] == c && listed().size() == 3);
         assert(lt_library_carrier(l, phone_record.id, &carrier, &e) == LT_OK);
-        assert(std::string(carrier.carrier) == "Light Touch" && carrier.bars == 5);
+        assert(std::string(carrier.carrier) == "Chestnut" && carrier.bars == 5);
         // A carrier.json from when the position was the device's: the rest still loads, the position is ignored (the
         // app's own applies), and the next save drops it.
         const fs::path carrier_json = fs::path(libroot) / "records" / phone_record.id / "carrier.json";
@@ -539,6 +539,10 @@ int main() {
             std::string text((std::istreambuf_iterator<char>(saved)), {});
             assert(text.find("\"Old\"") != std::string::npos && text.find("latitude") == std::string::npos);
         }
+        // A saved "Light Touch" is the default from before the rename, and follows the new one.
+        put(carrier_json, "{\"schema\":1,\"carrier\":\"Light Touch\",\"mcc_mnc\":\"00101\",\"bars\":2}\n");
+        assert(lt_library_carrier(l, phone_record.id, &carrier, &e) == LT_OK);
+        assert(std::string(carrier.carrier) == "Chestnut" && carrier.bars == 2);
         snprintf(carrier.carrier, sizeof carrier.carrier, "Carrier, \"quoted\"");
         assert(lt_carrier_check(&carrier, &e) == LT_INVALID);
         assert(lt_library_set_carrier(l, phone_record.id, &carrier, &e) == LT_INVALID);

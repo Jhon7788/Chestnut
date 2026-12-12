@@ -17,7 +17,7 @@
 namespace lt::carrier {
 
 struct Settings {
-    std::string carrier = "Light Touch";
+    std::string carrier = "Chestnut";
     std::string mcc_mnc = "00101";  // MCC (3 digits) + MNC (2 or 3)
     bool registered = true, sim_present = true;
     int bars = 5;  // 0-5
@@ -197,6 +197,10 @@ inline Settings load(const fs::path &path) {
                 out = std::strtod(v->text.c_str(), nullptr);
         };
         text("carrier", s.carrier);
+        // The default from before the app was renamed (it was LightTouch): saved along with any other change, not
+        // chosen, so it follows the new default.
+        if (s.carrier == "Light Touch")
+            s.carrier = Settings{}.carrier;
         text("mcc_mnc", s.mcc_mnc);
         flag("registered", s.registered);
         flag("sim_present", s.sim_present);
