@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the LightTouch icon from background.svg, foreground.svg and monochrome.svg into every place that ships it.
 
-The icon is a teal disc with the foreground on it. The SVGs are drawn in the disc's coordinates (the disc fills
+The icon is a green disc with the foreground on it. The SVGs are drawn in the disc's coordinates (the disc fills
 their 1024 x 1024 view box), so every platform shows the same picture at the same proportions:
 
   Android/app/src/main/res/          adaptive launcher icon (API 26+; minSdk is 29): background, foreground and

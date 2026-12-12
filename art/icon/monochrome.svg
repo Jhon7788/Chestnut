@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- Themed-icon layer (Android 13+): the phone and the touch in one colour, which the launcher tints. -->
-  <path fill="#FFFFFF" fill-rule="evenodd" d="
-    M428,196H596A86,86 0 0 1 682,282V742A86,86 0 0 1 596,828H428A86,86 0 0 1 342,742V282A86,86 0 0 1 428,196Z
-    M388,300H636A12,12 0 0 1 648,312V696A12,12 0 0 1 636,708H388A12,12 0 0 1 376,696V312A12,12 0 0 1 388,300Z
-    M482,768a30,30 0 1 0 60,0a30,30 0 1 0 -60,0Z
-    M476,251a7,7 0 0 1 7,-7H541a7,7 0 0 1 0,14H483a7,7 0 0 1 -7,-7Z"/>
-  <circle cx="512" cy="504" r="60" fill="#FFFFFF"/>
+  <!-- Themed-icon layer (Android 13+): the chestnut in one colour, which the launcher tints, its base set apart by a
+       gap. -->
+  <defs>
+    <path id="body" d="M512,236C566,256 704,338 760,474C808,592 792,700 742,758C700,806 612,816 512,816
+      C412,816 324,806 282,758C232,700 216,592 264,474C320,338 458,256 512,236Z"/>
+    <clipPath id="above"><path d="M-200,-200H1224V692H844C684,636 340,636 180,692H-200Z"/></clipPath>
+    <clipPath id="below"><path d="M-200,1224V720H180C340,664 684,664 844,720H1224V1224Z"/></clipPath>
+  </defs>
+  <use href="#body" fill="#FFFFFF" clip-path="url(#above)"/>
+  <use href="#body" fill="#FFFFFF" clip-path="url(#below)"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" d="M512,240V196M512,240L486,206M512,240L538,206"/>
 </svg>

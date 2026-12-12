@@ -1,19 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- A classic iPhone/iPod touch in white, the screen and home button cut out, and a light touch glowing on the
-       screen. -->
+  <!-- A chestnut: the glossy brown nut with its pointed tip, the pale matte base, and a highlight. -->
   <defs>
-    <radialGradient id="touch" cx="512" cy="504" r="130" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.42" stop-color="#FFFFFF"/>
-      <stop offset="0.48" stop-color="#9FF0E0" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#9FF0E0" stop-opacity="0"/>
+    <radialGradient id="shell" cx="430" cy="400" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B5562A"/>
+      <stop offset="0.55" stop-color="#7C3216"/>
+      <stop offset="1" stop-color="#4A1C0B"/>
     </radialGradient>
+    <linearGradient id="base" x1="0" y1="660" x2="0" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F3E2BF"/>
+      <stop offset="1" stop-color="#D9BF8C"/>
+    </linearGradient>
+    <clipPath id="nut">
+      <path id="body" d="M512,236C566,256 704,338 760,474C808,592 792,700 742,758C700,806 612,816 512,816
+        C412,816 324,806 282,758C232,700 216,592 264,474C320,338 458,256 512,236Z"/>
+    </clipPath>
   </defs>
-  <path fill="#FFFFFF" fill-rule="evenodd" d="
-    M428,196H596A86,86 0 0 1 682,282V742A86,86 0 0 1 596,828H428A86,86 0 0 1 342,742V282A86,86 0 0 1 428,196Z
-    M388,300H636A12,12 0 0 1 648,312V696A12,12 0 0 1 636,708H388A12,12 0 0 1 376,696V312A12,12 0 0 1 388,300Z
-    M482,768a30,30 0 1 0 60,0a30,30 0 1 0 -60,0Z"/>
-  <rect x="376" y="300" width="272" height="408" rx="12" fill="#0B4D45"/>
-  <rect x="476" y="244" width="72" height="14" rx="7" fill="#0E7A6B" fill-opacity="0.55"/>
-  <circle cx="512" cy="504" r="130" fill="url(#touch)"/>
+  <use href="#body" fill="url(#shell)"/>
+  <g clip-path="url(#nut)">
+    <path fill="url(#base)" d="M180,706C340,650 684,650 844,706V900H180Z"/>
+    <path fill="none" stroke="#4A1C0B" stroke-opacity="0.35" stroke-width="8" d="M180,706C340,650 684,650 844,706"/>
+  </g>
+  <ellipse cx="408" cy="436" rx="44" ry="118" transform="rotate(28 408 436)" fill="#FFFFFF" fill-opacity="0.38"/>
+  <path fill="none" stroke="#F3E2BF" stroke-width="14" stroke-linecap="round" d="M512,240V196M512,240L486,206M512,240L538,206"/>
 </svg>
