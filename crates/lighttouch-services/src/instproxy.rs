@@ -25,7 +25,7 @@ fn failure(reply: &Dictionary) -> Option<Error> {
     let description = string(reply, "ErrorDescription").filter(|d| !d.is_empty()).unwrap_or(error);
     Some(Error(match ios10_refusal(&description) {
         true => format!(
-            "{description}{} If this iPhone 5 was prepared with an older LightTouch, prepare it again: newer ones install \
+            "{description}{} If this iPhone 5 was prepared with an older Chestnut, prepare it again: newer ones install \
              apps like this.",
             if description.ends_with('.') { "" } else { "." }
         ),

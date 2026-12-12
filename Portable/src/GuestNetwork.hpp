@@ -26,7 +26,7 @@ inline const char *network_helper(const Json &lock, bool trust) {
     const Json *derived = lock.find("derived");
     const Json *tools = derived ? derived->find("network_tools") : nullptr;
     require(tools && tools->kind == Json::String && tools->string() == "system",
-            "This iPhone 5 was prepared before LightTouch could connect it to the network. Prepare it again "
+            "This iPhone 5 was prepared before Chestnut could connect it to the network. Prepare it again "
             "(Add a device) to use the network.",
             LT_UNSUPPORTED);
     return trust ? "/usr/local/bin/ltm-ittrust" : "/usr/local/bin/ltm-itproxy";

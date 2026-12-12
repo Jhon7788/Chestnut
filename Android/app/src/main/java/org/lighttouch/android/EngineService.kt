@@ -28,7 +28,7 @@ class EngineService : Service() {
     @Volatile private var stateOutcome: Pair<String, String>? = null
     private val alive = AtomicBoolean(true)
     @Volatile private var audio: AudioTrack? = null
-    /** The guest's audio plays (mixed with other apps' audio: LightTouch takes no audio focus). */
+    /** The guest's audio plays (mixed with other apps' audio: Chestnut takes no audio focus). */
     @Volatile private var audioOn = false
     private val touchAdmissionGuard = Any()
     private val lifecycleAdmission = WorkerLifecycleAdmission()
@@ -685,7 +685,7 @@ class EngineService : Service() {
     override fun onCreate() {
         super.onCreate()
         AppLog.attach(applicationContext, "engine")
-        // A worker that ended its device is replaced by a fresh one while LightTouch stays bound, and Android carries
+        // A worker that ended its device is replaced by a fresh one while Chestnut stays bound, and Android carries
         // the old one's foreground state over: its "running" notification stayed up with nothing running.
         stopForeground(STOP_FOREGROUND_REMOVE)
         detailedTimingThread.scheduleWithFixedDelay({
@@ -964,7 +964,7 @@ class EngineService : Service() {
     }
     private fun audioAttributes() = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
     /**
-     * Guest audio starts with the guest and mixes with whatever else plays: LightTouch requests no audio focus, so
+     * Guest audio starts with the guest and mixes with whatever else plays: Chestnut requests no audio focus, so
      * music or a video playing in the background carries on, and another app's audio never pauses the guest.
      */
     private fun startAudioOutput() { lifecycleAdmission.run {
@@ -984,7 +984,7 @@ class EngineService : Service() {
         startForeground(1, notification())
         foregrounded = true
     }
-    /** The notification follows the device: running, paused (LightTouch left), or shutting down. */
+    /** The notification follows the device: running, paused (Chestnut left), or shutting down. */
     private fun updateNotification() {
         if (foregrounded) getSystemService(NotificationManager::class.java).notify(1, notification())
     }
@@ -999,7 +999,7 @@ class EngineService : Service() {
             else -> "Running. Tap to go back to it."
         }
         return Notification.Builder(this, "guest").setSmallIcon(android.R.drawable.ic_media_play)
-            .setContentTitle(deviceName.ifEmpty { "LightTouch" }).setContentText(text).setContentIntent(launch).setOngoing(true).build()
+            .setContentTitle(deviceName.ifEmpty { "Chestnut" }).setContentText(text).setContentIntent(launch).setOngoing(true).build()
     }
     override fun onDestroy() { networkThread.shutdownNow(); detailedTimingThread.shutdownNow(); usb.stop(); performanceSampler.close(); alive.set(false); Native.cancelInput(); stopAudioOutput(); super.onDestroy() }
 }

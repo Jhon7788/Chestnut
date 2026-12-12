@@ -1,6 +1,6 @@
 # Firmware preparation
 
-Every LightTouch app prepares devices with **firmwarekit** ([crates/lighttouch-firmware](../../crates/lighttouch-firmware), Rust, ported from upstream Light Touch for Mac's Swift preparer). It turns a stock IPSW into a prepared device for any board in [firmware-catalog.json](firmware-catalog.json), using only its own code: no mounts, no root, no macOS tools. The desktop app and the Android APK both run it as a separate program.
+Every Chestnut app prepares devices with **firmwarekit** ([crates/lighttouch-firmware](../../crates/lighttouch-firmware), Rust, ported from upstream Light Touch for Mac's Swift preparer). It turns a stock IPSW into a prepared device for any board in [firmware-catalog.json](firmware-catalog.json), using only its own code: no mounts, no root, no macOS tools. The desktop app and the Android APK both run it as a separate program.
 
 ```sh
 scripts/build.sh firmwarekit          # build/firmwarekit/linux/firmwarekit
@@ -11,7 +11,7 @@ build/firmwarekit/linux/firmwarekit create --catalog Portable/firmware/firmware-
   --id n81ap-10B500 --ipsw iPod4,1_6.1.6_10B500_Restore.ipsw --out n81ap-10B500 --guest-tools build/firmware-tools
 ```
 
-`create` prints one JSON event per line (`begin` with each step's expected seconds, `step`, `progress`, `warning`, `error`, `done`). iOS 4 and later boot the new system with the LightTouch engine (`firmwarekit oneshot`, which loads `LTM_QEMU_DYLIB`, else the `libqemu-arm` library beside it): once to create the data-protection keybag, and on the A4 boards once more so iOS finishes its first-start setup (`it_seal` halts it). The iPod touch 2G's keybag boot runs its boot ROM (iBoot-240.4), which no IPSW carries: pass it with `--bootrom`. On Android the boot asks the system for fast cores and performance hints.
+`create` prints one JSON event per line (`begin` with each step's expected seconds, `step`, `progress`, `warning`, `error`, `done`). iOS 4 and later boot the new system with the Chestnut engine (`firmwarekit oneshot`, which loads `LTM_QEMU_DYLIB`, else the `libqemu-arm` library beside it): once to create the data-protection keybag, and on the A4 boards once more so iOS finishes its first-start setup (`it_seal` halts it). The iPod touch 2G's keybag boot runs its boot ROM (iBoot-240.4), which no IPSW carries: pass it with `--bootrom`. On Android the boot asks the system for fast cores and performance hints.
 
 Each prepared device is a unit of its own: without `--seed`, `create` picks a random seed (`<board>-<build>-<32 hex digits>`, kept in the lock's `identity.seed`), and the serial and MLB numbers, ECID, Wi-Fi and Bluetooth MACs, IMEI, SIM (IMSI, ICCID) and UDID all derive from it (`identity.rs`). Nothing derives them again later, so a device keeps its identity for life, and an imported device file keeps the identity it was exported with. `--seed` gives a fixed identity for tests; devices prepared before 0.0.16 have `<board>-<build>-default`, the same for every user.
 

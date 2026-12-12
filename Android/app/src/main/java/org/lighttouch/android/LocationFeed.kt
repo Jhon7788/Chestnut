@@ -24,7 +24,7 @@ import android.os.SystemClock
  */
 internal class LocationFeed(
     private val context: Context,
-    /** The guest runs: started, not stopping, not paused by the user or by LightTouch leaving the screen. */
+    /** The guest runs: started, not stopping, not paused by the user or by Chestnut leaving the screen. */
     private val guestRunning: () -> Boolean,
 ) {
     enum class State(val label: String) {

@@ -167,7 +167,7 @@ internal object GuestCrashReport {
             system -> "The app crashed inside ${caller ?: image}, part of iOS. The emulation is the likely cause, not " +
                 "the app."
             else -> "The app crashed in its own code (${caller ?: image}). The emulation can still be the cause if the app " +
-                "relied on something LightTouch doesn't support yet."
+                "relied on something Chestnut doesn't support yet."
         }
     }
 

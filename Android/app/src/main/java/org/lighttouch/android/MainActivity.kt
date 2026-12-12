@@ -146,7 +146,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         if (uri == null) { logsBusy = false; file?.delete(); return@registerForActivityResult }
         if (file == null || !file.isFile) {
             runCatching { android.provider.DocumentsContract.deleteDocument(contentResolver, uri) }
-            logsBusy = false; error = "Couldn't save the logs: LightTouch was closed while the save dialog was open. Try Export logs again."
+            logsBusy = false; error = "Couldn't save the logs: Chestnut was closed while the save dialog was open. Try Export logs again."
             return@registerForActivityResult
         }
         Thread({
@@ -203,7 +203,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
     private var hitchNotice by mutableStateOf<String?>(null)
     private var hitchReport by mutableStateOf<Uri?>(null)
     private var hitchResume = false
-    // The guest was running when LightTouch left the screen; resume it on return (settings.autoResume).
+    // The guest was running when Chestnut left the screen; resume it on return (settings.autoResume).
     private var pausedByBackground = false
     private var askedNotifications = false
     private val idleHook: () -> Unit = ::installsFinished
@@ -217,7 +217,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
     private var preparationOpen by mutableStateOf(false)
     private val prep = PrepareState()
     private var preparedImported = ""
-    /** A preparation that finished while LightTouch was closed: added as soon as the device worker is up. */
+    /** A preparation that finished while Chestnut was closed: added as soon as the device worker is up. */
     private var addRetainedWhenReady = false
     // A finished run the user went back from; the worker keeps reporting it until it is replaced.
     private var dismissedRun = ""
@@ -392,7 +392,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         }
     }
     /**
-     * Run the panel at 60 Hz while LightTouch is in front, the way Google Maps does. The guest is a
+     * Run the panel at 60 Hz while Chestnut is in front, the way Google Maps does. The guest is a
      * 60 Hz device: at 120 Hz each of its frames must also land on the right one of two refreshes,
      * which the presenter can only keep by tracking the display's phase (frame_pacer.h), and the
      * Pixel 10 kept 120 Hz despite the guest surface's 60 Hz fixed-source request. A preferred
@@ -598,7 +598,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
     override fun saveAndStop() = stopGuest()
     override fun saveState() {
         if (status !in listOf("running", "paused")) return
-        saveStates.save("LightTouch ${BuildConfig.VERSION_NAME} (Android)")
+        saveStates.save("Chestnut ${BuildConfig.VERSION_NAME} (Android)")
     }
     override fun loadState(state: SaveStateSummary) {
         val device = selected ?: return
@@ -816,7 +816,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
             val stopWatching = watchTransfer(worker, state)
             val result = try {
                 (contentResolver.openFileDescriptor(uri, "w") ?: error("the file couldn't be opened")).let { out ->
-                    worker.exportDevice(device.id, out, "LightTouch ${BuildConfig.VERSION_NAME} (Android)").also { runCatching { out.close() } }
+                    worker.exportDevice(device.id, out, "Chestnut ${BuildConfig.VERSION_NAME} (Android)").also { runCatching { out.close() } }
                 }
             } catch (e: Exception) { e.message ?: "the device worker stopped" } finally { stopWatching() }
             val seconds = (SystemClock.elapsedRealtime() - started) / 1000.0
@@ -951,7 +951,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         Thread({
             try {
                 val uri = saveHitchReport(applicationContext, data, from, to)
-                handler.post { hitchSaving = false; hitchReport = uri; hitchNotice = "Saved to Download/LightTouch" }
+                handler.post { hitchSaving = false; hitchReport = uri; hitchNotice = "Saved to Download/Chestnut" }
             } catch (e: Exception) { handler.post { hitchSaving = false; hitchNotice = "Could not save: ${e.message}" } }
         }, "hitch-report").start()
     }
@@ -1007,7 +1007,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         putString("timings", PreparationNote.read(this@MainActivity)?.takeIf { it.optString("destination") == retainedPreparedOutput }?.optString("timings") ?: "")
     }
     /**
-     * The preparation worker's note of a run LightTouch was closed or restarted during (PreparationNote): show it
+     * The preparation worker's note of a run Chestnut was closed or restarted during (PreparationNote): show it
      * again if it is still going, add its device if it finished, say why if it failed or Android ended it.
      */
     private fun resumePreparation() {
@@ -1093,7 +1093,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
     /**
      * Prepare device: downloads what is missing (the boot ROM, the IPSW), then prepares, without another tap. The
      * download service is held from the tap until preparation's own service has started, so the hand-over works with
-     * LightTouch in the background (a foreground service may start another).
+     * Chestnut in the background (a foreground service may start another).
      */
     private fun prepareDevice() {
         if (preparationActive() || busy || prep.autoPrepare || IpswDownload.running || prep.romChecking) return
@@ -1128,7 +1128,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         val selectedRom = if (needsBootrom(chosen.board)) prep.romPath else ""
         prep.importError = ""
         prep.preparation = Bundle().apply { putString("state", "starting"); putString("firmwareId", chosen.id) }
-        // Refused when LightTouch is in the background without a foreground service; preparation still runs.
+        // Refused when Chestnut is in the background without a foreground service; preparation still runs.
         runCatching { startForegroundService(Intent(this, FirmwareService::class.java)) }
         Thread({
             try {
@@ -1275,7 +1275,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
                             if (total > 0) handler.post { prep.ipswChecking = "Copying and checking… ${done * 100 / total}%" }
                         }
                     }
-                } ?: throw IpswRefused("LightTouch can't read that file.")
+                } ?: throw IpswRefused("Chestnut can't read that file.")
                 val sha1 = digest.digest().joinToString("") { "%02x".format(it) }
                 if (chosen.sha1.isNotEmpty() && sha1 == chosen.sha1) {
                     val target = File(partial.parentFile, chosen.fileName)
@@ -1468,7 +1468,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         startForegroundService(Intent(this, EngineService::class.java))
         Thread({
             try {
-                // Newer guest tools in this build of LightTouch reach existing devices here; a failure leaves the old ones.
+                // Newer guest tools in this build of Chestnut reach existing devices here; a failure leaves the old ones.
                 // Not to a save state: it runs the guest tools it was saved with, and the record's must stay theirs.
                 if (request.loadState == null) try { GuestTools.newerFor(this, request.recordId)?.let { tools ->
                     val result = worker.setGuestPackage(request.recordId, tools.absolutePath)
@@ -1545,7 +1545,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, File(path).name)
                     put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/LightTouch")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Chestnut")
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
                 val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: error("Cannot create screenshot")
@@ -1554,7 +1554,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
                     values.clear(); values.put(MediaStore.Images.Media.IS_PENDING, 0)
                     contentResolver.update(uri, values, null, null)
                 } catch (e: Exception) { contentResolver.delete(uri, null, null); throw e }
-                handler.post { notice = "Screenshot saved to Pictures/LightTouch" }
+                handler.post { notice = "Screenshot saved to Pictures/Chestnut" }
             } catch (e: Exception) { handler.post { error = e.message ?: "Screenshot failed" } }
         }, "screenshot").start()
     }
@@ -1646,7 +1646,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         super.onPostResume()
         displayOwnerTicket = DisplayOwners.active.focusChanged(this, hasWindowFocus())
         displayView?.attachActiveSurface()
-        // Coming back to a guest LightTouch paused on the way out: carry on, once the display is reattached.
+        // Coming back to a guest Chestnut paused on the way out: carry on, once the display is reattached.
         if (pausedByBackground && settings.autoResume) handler.postDelayed({
             if (pausedByBackground && active && displayResumed && status == "paused") setPaused(false)
             pausedByBackground = false
@@ -1681,7 +1681,7 @@ class MainActivity : ComponentActivity(), SensorEventListener, GuestHost {
         DisplayOwners.active.stopped(this, displayOwnerTicket)
         handler.removeCallbacks(poll); monitor.setActive(false, false); super.onStop()
     }
-    /** The install queue emptied. With LightTouch off screen the guest pauses now, as it would have on leaving, and resumes on return. */
+    /** The install queue emptied. With Chestnut off screen the guest pauses now, as it would have on leaving, and resumes on return. */
     private fun installsFinished() {
         if (active || status != "running" || !sessionOwned || overlay == Screen.HITCH) return
         val worker = engine ?: return

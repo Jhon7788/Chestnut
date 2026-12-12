@@ -17,7 +17,7 @@ class StoreThrottle(private val clock: () -> Long = System::nanoTime) {
 
         /** What the person reads during a pause. */
         fun slowDown(leftNs: Long) =
-            "Legacy Store asked LightTouch to slow down. Try again in ${((leftNs + 999_999_999) / 1_000_000_000).coerceAtLeast(1)} seconds."
+            "Legacy Store asked Chestnut to slow down. Try again in ${((leftNs + 999_999_999) / 1_000_000_000).coerceAtLeast(1)} seconds."
     }
 
     class Paused(val leftNs: Long) : Exception(slowDown(leftNs))

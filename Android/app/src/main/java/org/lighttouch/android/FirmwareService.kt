@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * One preparation per process, independent of a running QEMU worker: firmwarekit (crates/lighttouch-firmware, the
- * preparer every LightTouch port shares) builds the device from its IPSW, with its build-time boots running the APK's
+ * preparer every Chestnut port shares) builds the device from its IPSW, with its build-time boots running the APK's
  * engine itself (`firmwarekit oneshot`, LTM_QEMU_DYLIB), into a device folder that the device worker moves into its
  * library. It ships as an executable in nativeLibraryDir (libfirmwarekit.so).
  */
@@ -77,7 +77,7 @@ class FirmwareService : Service() {
     private fun prepare(firmwareId: String, ipsw: String, tools: File, bootrom: String, jailbreak: Boolean) {
         // Preparation boots iOS (the keybag, the first start) against timeouts: the CPU stays awake while the phone
         // locks or the user switches away. The foreground service only keeps the process alive, not the CPU running.
-        val awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LightTouch:preparation")
+        val awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Chestnut:preparation")
         awake.acquire(60 * 60 * 1000L)
         val libs = File(applicationInfo.nativeLibraryDir)
         val cache = File(cacheDir, "firmwarekit")
@@ -87,7 +87,7 @@ class FirmwareService : Service() {
         Logs.newGeneration(logs, Logs.PREPARE.name)
         val log = Logs.Writer(logs, Logs.PREPARE).also { this.log = it }
         fun say(line: String) = log.write("[log] $line\n".toByteArray())
-        say("LightTouch ${BuildConfig.VERSION_NAME} (${BuildConfig.GIT_COMMIT}) preparing $firmwareId from ${File(ipsw).name}" +
+        say("Chestnut ${BuildConfig.VERSION_NAME} (${BuildConfig.GIT_COMMIT}) preparing $firmwareId from ${File(ipsw).name}" +
             (if (jailbreak) ", jailbroken" else "") + (if (bootrom.isNotEmpty()) ", with a boot ROM" else "") +
             (if (unchecked) ", used anyway (not the version's own IPSW)" else "") +
             " on ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}")
@@ -192,7 +192,7 @@ class FirmwareService : Service() {
             message.ifEmpty {
                 // firmwarekit words its own failures (an IPSW used anyway's too); this one stopped without any.
                 val stopped = "firmwarekit ${args.first()} stopped (exit $exit)"
-                if (unchecked) "LightTouch couldn't prepare this IPSW, so it may not support it. ($stopped)" else stopped
+                if (unchecked) "Chestnut couldn't prepare this IPSW, so it may not support it. ($stopped)" else stopped
             }
         }
     }
@@ -214,13 +214,13 @@ class FirmwareService : Service() {
         .put("firmwareId", currentFirmwareId).put("destination", destination).put("timings", timings).put("error", failure))
 
     override fun onBind(intent: Intent): IBinder = binder
-    // A fresh worker replacing one that ended (LightTouch stays bound) must not inherit its foreground notification.
+    // A fresh worker replacing one that ended (Chestnut stays bound) must not inherit its foreground notification.
     override fun onCreate() { super.onCreate(); stopForeground(STOP_FOREGROUND_REMOVE) }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         foreground(when (state) { "complete" -> PREPARED; "failed" -> FAILED; else -> PREPARING })
         return START_NOT_STICKY
     }
-    /** The ongoing notification while this worker has a preparation: under way, or its result until LightTouch takes it. */
+    /** The ongoing notification while this worker has a preparation: under way, or its result until Chestnut takes it. */
     private fun foreground(text: Pair<String, String>) {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel("firmware", "Device setup", NotificationManager.IMPORTANCE_LOW))
@@ -232,13 +232,13 @@ class FirmwareService : Service() {
 
     private companion object {
         val PREPARING = "Preparing a device" to "Tap to see its progress."
-        val PREPARED = "Your device is ready" to "Open LightTouch to add it."
-        val FAILED = "Couldn't prepare the device" to "Open LightTouch to see why."
+        val PREPARED = "Your device is ready" to "Open Chestnut to add it."
+        val FAILED = "Couldn't prepare the device" to "Open Chestnut to see why."
     }
 }
 
 /**
- * The worker's own record of its run, so a LightTouch that Android closed or restarted while preparation ran in the
+ * The worker's own record of its run, so a Chestnut that Android closed or restarted while preparation ran in the
  * background finds it again: still preparing (the worker's pid), complete (its output, waiting to be added), or
  * failed (why). The app clears it once it has shown or added the result.
  */

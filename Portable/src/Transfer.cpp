@@ -9,7 +9,7 @@
 //
 // What goes in: record.json, carrier.json, base/ (the prepared system), assets/ (boot ROM, guest tools), state/
 // (the device's own NAND overlay, NOR, SIM and guest verdicts; the unclean-shutdown mark when there is one) and
-// states/ (its save states, States.cpp: they load on another host of the same kind with the same LightTouch). What
+// states/ (its save states, States.cpp: they load on another host of the same kind with the same Chestnut). What
 // stays out: the lease, the admission cache (.base-identity, .verified-digests: inode identities of this host), the
 // guest-offer staging (state/work), logs and temporary files (a save state being written included). Pairing and
 // network folders live outside the record and are made again on the new host.
@@ -640,7 +640,7 @@ void export_record(lt_library *l, const lt_export_config *c, Observer &observer)
     Entry manifest;
     manifest.name = manifest_name;
     manifest.bytes = std::string("{\"format\":\"") + format_name + "\",\"version\":" + std::to_string(format_version) +
-                     ",\"app\":" + quote(c->app && *c->app ? c->app : "LightTouch") + ",\"exported\":" + quote(iso_now()) +
+                     ",\"app\":" + quote(c->app && *c->app ? c->app : "Chestnut") + ",\"exported\":" + quote(iso_now()) +
                      ",\"name\":" + quote(name) + ",\"board\":" + quote(board) + ",\"build\":" + quote(build) +
                      ",\"base_sha256\":" + quote(metadata.at("base_sha256").string()) +
                      ",\"guest_tools_serial\":" + std::to_string(serial) +
@@ -1046,7 +1046,7 @@ void import_device(lt_library *l, const lt_transfer_import_config *c, Observer &
     sweep_stages(l);
     // The manifest first: nothing is written for a file this build can't take.
     LocalHeader first = read_header(in);
-    require(!first.central && first.name == manifest_name, "This isn't a device exported by LightTouch",
+    require(!first.central && first.name == manifest_name, "This isn't a device exported by Chestnut",
             LT_UNSUPPORTED);
     require(first.ours, "This device file was changed by another program; export it again");
     StringSink manifest_text;  // bounded by the sink: its size isn't known until it is read
@@ -1054,12 +1054,12 @@ void import_device(lt_library *l, const lt_transfer_import_config *c, Observer &
     Json manifest = parse(manifest_text.text);
     require(manifest.kind == Json::Object && manifest.find("format") && manifest.at("format").kind == Json::String &&
                 manifest.at("format").string() == format_name,
-            "This isn't a device exported by LightTouch", LT_UNSUPPORTED);
+            "This isn't a device exported by Chestnut", LT_UNSUPPORTED);
     const int64_t version = manifest.at("version").integer();
     require(version >= 1, damaged);
     require(version <= format_version,
-            "This device was exported by a newer LightTouch (" + (manifest.find("app") ? manifest.at("app").string() : "") +
-                "); update LightTouch to import it",
+            "This device was exported by a newer Chestnut (" + (manifest.find("app") ? manifest.at("app").string() : "") +
+                "); update Chestnut to import it",
             LT_UNSUPPORTED);
     const auto &list = manifest.at("files");
     require(list.kind == Json::Array && list.array.size() <= 1000000, damaged);

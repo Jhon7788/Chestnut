@@ -102,7 +102,7 @@ tracked). The defaults are the development machine's paths.
 | `LT_GUEST_TOOLS` | `build/firmware-tools` | the guest tools the APK carries (`-PguestToolsDir`): `armv6.itpack` and `armv7.itpack`, which new devices get, and the helpers IPSW preparation installs (`it_seal` and the rest; `scripts/build.sh firmware-tools` on the Mac) |
 | `LT_ANDROID_ENGINE` | unset (build it) | an `android-engine` output folder (holding `arm64-v8a/`) for `android` to package instead of building the engine |
 | `LT_ANDROID_USB` | unset (build it) | a folder holding `libusbmuxd_qemu.so` for `android` to package instead of building `android-usb` |
-| `LT_APP_ID_SUFFIX`, `LT_APP_LABEL` | none, `LightTouch` | a test APK that installs beside the regular app (e.g. `.fwkit`; its own data) and its launcher name |
+| `LT_APP_ID_SUFFIX`, `LT_APP_LABEL` | none, `Chestnut` | a test APK that installs beside the regular app (e.g. `.fwkit`; its own data) and its launcher name |
 | `LT_CCACHE` | on | `off` builds the engine without ccache; when ccache is installed, every engine build goes through it, so worktrees and clean rebuilds share objects (a new build folder picks it up at configure). Cargo can share crates the same way with `rustc-wrapper = "sccache"` in `~/.cargo/config.toml` |
 | `LT_MAC` | unset | `user@host` of a Mac for `guest-package` and `ltbench` |
 | `LT_MAC_DEVELOPER_DIR`, `LT_MAC_IPAD_SDK` | Xcode.app; `~/Developer/ipod2g-re/OldSDK/iPhoneOS3.2.sdk` on the Mac | see the Mac below |
@@ -160,11 +160,11 @@ restricted-DNS patch is checked); `prepare` copies them into the release's engin
 
 | Step | Output | How |
 | --- | --- | --- |
-| `android` | `out/LightTouch-vX-android-arm64.apk` | `scripts/build.sh android` from the worktree, `LT_DEBUGGABLE=false`, with the guest tools and firmwarekit; checked non-debuggable and versioned |
+| `android` | `out/Chestnut-vX-android-arm64.apk` | `scripts/build.sh android` from the worktree, `LT_DEBUGGABLE=false`, with the guest tools and firmwarekit; checked non-debuggable and versioned |
 | `windows` | the MinGW engine build in `win-cross/` | `Windows/tools/build-engine.sh` (engine, FFmpeg and libx264; needs `nasm`) |
 | `linux` | `linux-build/runtime/`: the engine, `usbmuxd-qemu` and the libraries they load | `scripts/release/linux-inner.sh` in the Debian 11 Docker image `$LT_LINUX_IMAGE` |
-| `desktop` | `out/LightTouch-vX-Linux-x86_64.AppImage`, `out/LightTouch-vX-Windows-x86_64.exe` | the app built against glibc 2.31 (`scripts/release/build-desktop-linux.sh`) and cross-built for Windows, the Windows engine relinked as a DLL, then `scripts/release/package-desktop.py` (Windows: one `.exe` carrying its resources, `--onefile`) |
-| `macos` | `out/LightTouch-vX-macOS-arm64.zip` | on `$LT_MAC`: fetches both commits from GitHub, `macOS/build-engine.py`, `cargo build`, `package-desktop.py --os macos` (signed ad hoc), `ditto` |
+| `desktop` | `out/Chestnut-vX-Linux-x86_64.AppImage`, `out/Chestnut-vX-Windows-x86_64.exe` | the app built against glibc 2.31 (`scripts/release/build-desktop-linux.sh`) and cross-built for Windows, the Windows engine relinked as a DLL, then `scripts/release/package-desktop.py` (Windows: one `.exe` carrying its resources, `--onefile`) |
+| `macos` | `out/Chestnut-vX-macOS-arm64.zip` | on `$LT_MAC`: fetches both commits from GitHub, `macOS/build-engine.py`, `cargo build`, `package-desktop.py --os macos` (signed ad hoc), `ditto` |
 | `finish` | source archives, `armv6.itpack` and `armv7.itpack`, `LICENSE.txt`, `SHA256SUMS`, `RELEASE-MANIFEST.json` | `scripts/release/finish.py`; checks the APK carries `$LT_GUEST_TOOLS` |
 
 A run skips steps already done; name a step to run it again. The prebuilt inputs (dependency prefixes, the MinGW
@@ -185,13 +185,13 @@ lays out `release-VER/{app,engine}` as here and runs `build-release.sh`'s own st
 
 | Job | Runner | Steps | Artifact | Time (no cache) |
 | --- | --- | --- | --- | --- |
-| `android` | ubuntu-24.04 | `android` (`LT_CHECK_VERSION=false`, `LT_GRADLE_OFFLINE=false`) | `LightTouch-vVER-android-arm64` | 12 min |
-| `desktop` | ubuntu-24.04 | `windows`, `linux`, `desktop` | `LightTouch-vVER-Linux-x86_64`, `LightTouch-vVER-Windows-x86_64` | 23 min |
-| `macos` | `xcode-27` (Apple Silicon) | `macos` with `LT_MAC=local` | `LightTouch-vVER-macOS-arm64` | 13 min |
+| `android` | ubuntu-24.04 | `android` (`LT_CHECK_VERSION=false`, `LT_GRADLE_OFFLINE=false`) | `Chestnut-vVER-android-arm64` | 12 min |
+| `desktop` | ubuntu-24.04 | `windows`, `linux`, `desktop` | `Chestnut-vVER-Linux-x86_64`, `Chestnut-vVER-Windows-x86_64` | 23 min |
+| `macos` | `xcode-27` (Apple Silicon) | `macos` with `LT_MAC=local` | `Chestnut-vVER-macOS-arm64` | 13 min |
 
 Checked against the v0.0.14 packages built here (app abf572d4, engine 33b4ecfe69, guest tools serial 46): the
 AppImage and the Windows `.exe` hold the same files, the APK the same entries with the same guest tools (the native
-libraries differ only as rebuilds do), and LightTouch.app the same files as v0.0.13's plus SDL2.
+libraries differ only as rebuilds do), and Chestnut.app the same files as v0.0.13's plus SDL2.
 
 GitHub offers Run workflow (and `gh workflow run`) only once the file is on the default branch (main); until then, and
 for work on the workflow, pushing to a `ci/**` branch runs it with the defaults. Caches belong to the branch that made
@@ -208,7 +208,7 @@ Where the inputs come from:
   cache; the first run after one takes longer.
 - **Upstream, pinned by SHA-256** (`ci/release-inputs.json`, fetched by `scripts/release/fetch-inputs.py`): FFmpeg 9.0.1, x264 (`LT_X264_ARCHIVE`),
   the MSYS2 packages that make the MinGW sysroot (identical to `release-0.0.10/win-deps`), and the LightTouchMac app
-  whose `usbmuxd` LightTouch.app carries (as `LT_MAC_VENDOR` is locally).
+  whose `usbmuxd` Chestnut.app carries (as `LT_MAC_VENDOR` is locally).
 - **Pinned copies of this machine's inputs**, in the `ci-inputs-1` pre-release: the AppImage tool and runtime
   (upstream publishes them only as "continuous"), the desktop notices, and for Android the ANGLE libraries, the frontend
   notices and the engine PGO profile (its version 2 is in `ci-inputs-2`); the Linux engine's GCC profile is in

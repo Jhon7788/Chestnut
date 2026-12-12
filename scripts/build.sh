@@ -276,9 +276,9 @@ build_android() {
         -PnetworkDeps="$LT_INPUTS/backend/deps/arm64-v8a/prefix" \
         -PengineRoot="$engine" -PfirmwareKitDir="$OUT/firmwarekit/android" -PappServiceDir="$OUT/appservice/android" \
         -PengineNoticeArm64="$engine/arm64-v8a/notices" \
-        -PappIdSuffix="${LT_APP_ID_SUFFIX:-}" -PappLabel="${LT_APP_LABEL:-LightTouch}" \
+        -PappIdSuffix="${LT_APP_ID_SUFFIX:-}" -PappLabel="${LT_APP_LABEL:-Chestnut}" \
         -PsourceRevision="$(git -C "$REPO" rev-parse HEAD)" \
-        -PsourceReference="${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/LightTouch/tree/$(git -C "$REPO" branch --show-current)}" \
+        -PsourceReference="${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/Chestnut/tree/$(git -C "$REPO" branch --show-current)}" \
         -PbuildRoot="$OBJ/android-gradle" -PmobileServicesArm64="$usb" \
         -PfrontendNotices="$w/product/frontend-inputs-15" \
         -PfrontendNoticesSha256=88918185b1a3ba3ea1b4c910c8b7dde56391597574f53824a160fef45d2b76a7 \
@@ -326,7 +326,7 @@ build_firmwarekit_android() {
     cp "$REPO/target/aarch64-linux-android/release/firmwarekit" "$OUT/firmwarekit/android/"
     "$NDK_BIN/llvm-strip" "$OUT/firmwarekit/android/firmwarekit"
     python3 "$REPO/crates/lighttouch-firmware/stage-notices.py" "$OUT/firmwarekit/android/licenses" --target aarch64-linux-android \
-        --source-reference "${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/LightTouch/tree/$(git -C "$REPO" branch --show-current)}"
+        --source-reference "${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/Chestnut/tree/$(git -C "$REPO" branch --show-current)}"
     ls -la "$OUT/firmwarekit/android"
 }
 
@@ -344,7 +344,7 @@ build_appservice_android() {
     "$NDK_BIN/llvm-strip" -o "$OUT/appservice/android/lt_appservice" "$REPO/target/aarch64-linux-android/release/lt_appservice"
     python3 "$REPO/crates/lighttouch-firmware/stage-notices.py" "$OUT/appservice/android/licenses" --target aarch64-linux-android \
         --package lighttouch-services --no-default-features --features vendored-openssl \
-        --source-reference "${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/LightTouch/tree/$(git -C "$REPO" branch --show-current)}"
+        --source-reference "${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/Chestnut/tree/$(git -C "$REPO" branch --show-current)}"
     ls -la "$OUT/appservice/android"
 }
 

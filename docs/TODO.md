@@ -231,7 +231,7 @@ emulated USB keyboard on the EHCI root hub, the iPod touch 4G, iPhone 4 and iPad
 ## Android bugs seen, not yet fixed
 
 - [ ] Stop was seen disabled once after Store use; not reproduced. (unverified)
-- [ ] The Store's install queue keeps the guest running with LightTouch off screen (then pauses it when the
+- [ ] The Store's install queue keeps the guest running with Chestnut off screen (then pauses it when the
   queue is empty); not yet tried on a phone. Guest audio is not muted meanwhile, and Android 14+ ends a
   `dataSync` foreground service after six hours a day. (unverified)
 - [ ] Some catalog apps marked compatible need iOS 4 APIs (Doodle Jump 3.x: GCD; the n72 search row

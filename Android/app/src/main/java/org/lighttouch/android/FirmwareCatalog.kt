@@ -16,7 +16,7 @@ import java.security.MessageDigest
 internal data class CatalogFirmware(
     val id: String, val board: String, val productType: String, val version: String, val build: String,
     val released: String, val prerelease: String, val sha1: String, val bytes: Long, val urls: List<String>,
-    /** The catalog's own label: available, experimental or untested (upstream's checks, not LightTouch's). */
+    /** The catalog's own label: available, experimental or untested (upstream's checks, not Chestnut's). */
     val status: String = "",
     /** Where the media import can add items ("Music", "Photos", "Videos"); empty where it can't. */
     val media: List<String> = emptyList(),
@@ -32,10 +32,10 @@ internal data class CatalogFirmware(
     /** The prepare screen's line under the support label; the desktop's Firmware::support_detail says the same. */
     val supportDetail get() = when {
         // The iPhone 5 runs everything it was tried with, at a fraction of the other boards' speed.
-        support == Support.EXPERIMENTAL && board == "n42ap" -> "Works on LightTouch, but runs much slower than the other devices for now."
+        support == Support.EXPERIMENTAL && board == "n42ap" -> "Works on Chestnut, but runs much slower than the other devices for now."
         // The iPod touch 1G and original iPhone start, but only their basics have been tried.
         support == Support.EXPERIMENTAL && (board == "n45ap" || board == "m68ap") ->
-            "Starts on LightTouch, but fewer of its features have been checked than on the other devices."
+            "Starts on Chestnut, but fewer of its features have been checked than on the other devices."
         else -> support.detail
     }
     /**
@@ -50,16 +50,16 @@ internal data class CatalogFirmware(
     }
 }
 
-/** How far a firmware has been tried: LightTouch's own compatibility runs first, then the catalog's label. */
+/** How far a firmware has been tried: Chestnut's own compatibility runs first, then the catalog's label. */
 internal enum class Support(val label: String, val detail: String) {
-    TESTED("Tested", "Checked on LightTouch."),
-    EXPERIMENTAL("Experimental", "Starts in Light Touch for Mac's checks; not yet checked on LightTouch."),
+    TESTED("Tested", "Checked on Chestnut."),
+    EXPERIMENTAL("Experimental", "Starts in Light Touch for Mac's checks; not yet checked on Chestnut."),
     UNTESTED("Untested", "Nobody has tried these yet. They may not start."),
     ;
     val tested get() = this == TESTED
 }
 
-/** Firmwares that pass LightTouch's compatibility runs (docs/COMPATIBILITY.md); the desktop's TESTED is the same list. */
+/** Firmwares that pass Chestnut's compatibility runs (docs/COMPATIBILITY.md); the desktop's TESTED is the same list. */
 internal val testedFirmwares = setOf(
     "n72ap-7E18", "n72ap-8C148",  // iPod touch 2G 3.1.3, 4.2.1
     "n18ap-8C148",  // iPod touch 3G 4.2.1

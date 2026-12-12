@@ -59,7 +59,7 @@ internal fun NetworkSettingsScreen(host: GuestHost, onBack: () -> Unit) {
     if (showHttps) AlertDialog(onDismissRequest = { showHttps = false },
         title = { Text("HTTPS compatibility") },
         text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Old versions of iOS can’t connect to many HTTPS websites today. LightTouch gives the emulated device its own proxy certificate, then connects to websites using modern TLS and your Android phone’s trusted certificates.")
+            Text("Old versions of iOS can’t connect to many HTTPS websites today. Chestnut gives the emulated device its own proxy certificate, then connects to websites using modern TLS and your Android phone’s trusted certificates.")
             Text("The certificate is trusted only inside the emulated device. Android’s certificate settings stay as they are. Apps that pin certificates may still refuse the connection.")
             Text("Setup runs once the guest tools are available, at startup or when you turn networking on. If setup fails, update guest tools and restart the device.")
         } }, confirmButton = { TextButton(onClick = { showHttps = false }) { Text("Got it") } })

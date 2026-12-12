@@ -42,7 +42,7 @@ internal fun shortProductName(productType: String): String = when (productType) 
 /** Whether a name being typed fits: 60 characters, and the library's 127-byte UTF-8 limit (an emoji or CJK name reaches it first). */
 internal fun fitsDeviceName(name: String) = name.length <= 60 && name.trim().toByteArray(Charsets.UTF_8).size <= 127
 
-/** A name LightTouch made up from the firmware id rather than one the user chose. */
+/** A name Chestnut made up from the firmware id rather than one the user chose. */
 internal fun isGeneratedDeviceName(name: String, board: String, build: String) =
     name.isBlank() || name == "$board $build" || name.startsWith("$board-$build") && name.endsWith("prepared")
 

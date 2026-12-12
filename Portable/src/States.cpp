@@ -349,7 +349,7 @@ std::unique_ptr<Load> open(lt_device *d, const std::string &id, const std::strin
     require(m.at("host").string() == host_kind(), std::string("That save state was made on ") +
                                                       (m.at("host").string() == "android" ? "Android" : "a computer") +
                                                       " and loads only there");
-    require(m.at("engine").string() == engine, "That save state was made with another version of LightTouch (" +
+    require(m.at("engine").string() == engine, "That save state was made with another version of Chestnut (" +
                                                    m.at("app").string() + ") and can't be loaded by this one");
     require(m.at("guest_package_sha256").string() == guest_package_sha256,
             "This device's guest tools changed after that save state was made, so it can't be loaded");

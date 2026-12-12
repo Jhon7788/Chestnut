@@ -71,7 +71,7 @@ internal object GuestTools {
 
     /**
      * The bundled pack, staged, when it is newer than the guest tools device [recordId] carries; null otherwise. A
-     * device keeps the tools it was given, so after an update of LightTouch that bundles newer ones they are handed
+     * device keeps the tools it was given, so after an update of Chestnut that bundles newer ones they are handed
      * over before the device starts, and iOS installs them during that boot. Never older: a newer pack the user
      * chose stays, and so does one this build cannot read.
      */
@@ -92,7 +92,7 @@ internal object GuestTools {
      */
     fun firmwareTools(context: Context): File {
         val names = (context.assets.list("guest-tools") ?: emptyArray()).filter { !it.endsWith(".json") }
-        check(names.any { it == "it_seal" }) { "This build of LightTouch has no device preparation tools" }
+        check(names.any { it == "it_seal" }) { "This build of Chestnut has no device preparation tools" }
         val root = File(context.filesDir, "firmware-tools")
         root.deleteRecursively()
         check(root.mkdirs()) { "Could not create the preparation tools folder" }

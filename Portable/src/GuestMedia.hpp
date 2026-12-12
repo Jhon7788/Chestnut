@@ -31,7 +31,7 @@ inline std::string media_helper_chunk(const std::string &input, bool photo, std:
             "Media helper exceeds upload limit");
     return std::to_string(offset) + " " + input[first + 1] + " 755 /tmp/lighttouch-" + (photo ? "itphoto" : "itmedia");
 }
-// "" (the LightTouch folder) or a staging ID: the agent's chown arguments making it mobile's, as the helpers need.
+// "" (the Chestnut folder) or a staging ID: the agent's chown arguments making it mobile's, as the helpers need.
 inline std::string media_owner(const std::string &input) {
     require(input.empty() || media_staging_id(input), "Invalid media staging ID");
     return "501 501 /var/mobile/Media/LightTouch" + (input.empty() ? "" : "/" + input);

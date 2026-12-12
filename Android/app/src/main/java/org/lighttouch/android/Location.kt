@@ -55,11 +55,11 @@ internal fun LocationScreen(host: GuestHost, onBack: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     fun permitted() = listOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)
         .any { context.checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED }
-    // Why LightTouch wants the location, before Android's own prompt.
+    // Why Chestnut wants the location, before Android's own prompt.
     var explain by remember { mutableStateOf(false) }
     if (explain) AlertDialog(onDismissRequest = { explain = false }, icon = { Icon(LtIcons.Place, null) },
         title = { Text("Use your location?", style = MaterialTheme.typography.titleMedium) },
-        text = { Text("Apps on the device will see where you are. LightTouch only checks while one of them asks.") },
+        text = { Text("Apps on the device will see where you are. Chestnut only checks while one of them asks.") },
         confirmButton = { TextButton(onClick = { explain = false; host.enableLiveGps() }, Modifier.testTag("live_gps_continue")) { Text("Continue") } },
         dismissButton = { TextButton(onClick = { explain = false }) { Text("Not now") } })
     Surface(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {

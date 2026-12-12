@@ -76,6 +76,7 @@ data class StoreCopy(val ipaId: Int, val version: String, val size: Long?, val m
  */
 object LegacyStore {
     private const val BASE = "https://legacystore.app"
+    // Still LightTouch's name from before the rename, until Legacy Store says it keys nothing on it.
     private val USER_AGENT = "LightTouchAndroid/${BuildConfig.VERSION_NAME} (+https://github.com/blake-lucas/LightTouch)"
     private const val JSON_LIMIT = 8 shl 20
     private const val DOWNLOAD_LIMIT = 2L shl 30
@@ -102,7 +103,7 @@ object LegacyStore {
             reason.startsWith("requires_ios_") -> "Requires iOS " + reason.removePrefix("requires_ios_")
             reason.startsWith("capability:!") || reason.endsWith("device_family") || reason == "family_not_requested" -> "Not made for this device"
             reason.startsWith("capability:") -> "Needs hardware this device does not have"
-            reason == "encrypted" -> "Encrypted — cannot open in LightTouch"
+            reason == "encrypted" -> "Encrypted — cannot open in Chestnut"
             reason == "unavailable" -> "Download no longer available"
             reason == "not_analyzed" -> "Not checked for compatibility yet"
             else -> "Not compatible with this device"
@@ -136,7 +137,7 @@ object LegacyStore {
                     if (allowed != null) connection.instanceFollowRedirects = false
                     val code = try { connection.responseCode } catch (e: java.net.UnknownHostException) {
                         // GrapheneOS's Network permission and LineageOS's per-app network access both look like no DNS.
-                        throw StoreError("Could not reach Legacy Store. Check your connection, and that LightTouch is allowed network access in Android's app settings.")
+                        throw StoreError("Could not reach Legacy Store. Check your connection, and that Chestnut is allowed network access in Android's app settings.")
                     } catch (e: java.io.IOException) {
                         throw StoreError("Could not connect to Legacy Store: ${e.message}")
                     }
@@ -145,7 +146,7 @@ object LegacyStore {
                     connection.disconnect()
                     val next = try { URL(current, location) } catch (_: java.net.MalformedURLException) { null }
                     if (next == null || location.isEmpty() || !allowed(next) || ++hops > 10)
-                        throw StoreError("Legacy Store sent the download to \"${next?.host ?: location.take(80)}\", which LightTouch does not accept.")
+                        throw StoreError("Legacy Store sent the download to \"${next?.host ?: location.take(80)}\", which Chestnut does not accept.")
                     current = next
                 }
                 checkNotNull(answered)
@@ -308,7 +309,7 @@ object LegacyStore {
         try {
             val address = current.optString("download_url")
             if (!acceptsStoreDownload(try { URL(address) } catch (_: java.net.MalformedURLException) { null }))
-                throw StoreError("Legacy Store named a download LightTouch does not accept.")
+                throw StoreError("Legacy Store named a download Chestnut does not accept.")
             val connection = open(address, allowed = ::acceptsStoreDownload)
             val digest = MessageDigest.getInstance("MD5")
             var count = 0L

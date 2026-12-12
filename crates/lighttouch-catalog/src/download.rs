@@ -8,6 +8,7 @@ use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+/// Still LightTouch's name from before the rename, until Legacy Store says it keys nothing on it.
 const USER_AGENT: &str =
     concat!("LightTouch/", env!("CARGO_PKG_VERSION"), " (+https://github.com/blake-lucas/LightTouch)");
 

@@ -1,7 +1,7 @@
 # Where the iOS files come from
 
-LightTouch sets up each device from Apple's stock firmware (an IPSW). You don't need any files of your own: choose
-**Get started** (or **Add device**), pick a device and iOS version, and LightTouch downloads what it needs and
+Chestnut sets up each device from Apple's stock firmware (an IPSW). You don't need any files of your own: choose
+**Get started** (or **Add device**), pick a device and iOS version, and Chestnut downloads what it needs and
 prepares it. This page says what it downloads, from where, and how to use files you already have.
 
 ## The IPSW
@@ -11,13 +11,13 @@ links, and the Internet Archive's [iOS Firmware Exhibit Collection](https://arch
 Every download is checked against the catalog's checksum, and an interrupted one picks up where it left off.
 
 **Choose a file** uses an IPSW you already have instead. It must be the exact build you picked (the file name says
-it, e.g. `iPod2,1_3.1.3_7E18_Restore.ipsw`); LightTouch checks it before preparing. Apple never hosted the iPod
+it, e.g. `iPod2,1_3.1.3_7E18_Restore.ipsw`); Chestnut checks it before preparing. Apple never hosted the iPod
 touch 2G's 3.1.3 update publicly and ipsw.me doesn't list it; the Internet Archive has it, and nearly every other
 IPSW in the catalog.
 
 ## The boot file
 
-The iPod touch 1G and 2G and the original iPhone start from their chip's boot ROM, which no IPSW contains. LightTouch
+The iPod touch 1G and 2G and the original iPhone start from their chip's boot ROM, which no IPSW contains. Chestnut
 downloads it when you prepare one of these devices, or reuses the one another device already has:
 
 | Device | Boot file | From |
@@ -30,9 +30,9 @@ file.
 
 ## Guest tools
 
-LightTouch adds its own tools inside iOS (`armv6.itpack` for the iPod touch 1G and 2G and the original iPhone,
+Chestnut adds its own tools inside iOS (`armv6.itpack` for the iPod touch 1G and 2G and the original iPhone,
 `armv7.itpack` for every other device) when it prepares a device. They are what make app installs, the Legacy Store,
-networking and fast graphics work. When an update of LightTouch carries newer ones, an existing device gets them the
+networking and fast graphics work. When an update of Chestnut carries newer ones, an existing device gets them the
 next time it starts, keeping its apps and data. Each release also attaches both files.
 
 ## Preparing from the command line
@@ -53,7 +53,7 @@ has the details.
 ## Which versions work
 
 Every device and iOS version in the [firmware catalog](../Portable/firmware/firmware-catalog.json) can be chosen. Each
-is marked **Tested** (checked on LightTouch), **Experimental** or **Untested**. On a recent phone the iPod touch 2G on iOS 3.1.3 prepares in about a minute; the
+is marked **Tested** (checked on Chestnut), **Experimental** or **Untested**. On a recent phone the iPod touch 2G on iOS 3.1.3 prepares in about a minute; the
 iPod touch 4G on iOS 6.1.6 takes several minutes, because preparation starts iOS once so its first-start setup is done.
 
 Use firmware you are entitled to use, and keep firmware, boot ROMs and personal guest data out of public bug reports

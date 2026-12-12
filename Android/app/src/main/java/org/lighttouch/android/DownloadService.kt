@@ -18,7 +18,7 @@ class DownloadService : Service() {
         startForeground(3, notification(this, intent?.getStringExtra("text") ?: "Downloading iOS", null))
         // The screen may turn off during a long download.
         if (awake == null) awake = getSystemService(PowerManager::class.java)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LightTouch:download").apply { acquire(3 * 60 * 60 * 1000L) }
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Chestnut:download").apply { acquire(3 * 60 * 60 * 1000L) }
         return START_NOT_STICKY
     }
 
@@ -39,7 +39,7 @@ class DownloadService : Service() {
         private fun notification(context: Context, text: String, fraction: Float?): Notification {
             manager(context)
             return Notification.Builder(context, "download").setSmallIcon(android.R.drawable.stat_sys_download)
-                .setContentTitle("LightTouch").setContentText(text).setContentIntent(launch(context)).setOngoing(true)
+                .setContentTitle("Chestnut").setContentText(text).setContentIntent(launch(context)).setOngoing(true)
                 .apply { if (fraction != null) setProgress(100, (fraction.coerceIn(0f, 1f) * 100).toInt(), false) }.build()
         }
 
@@ -65,13 +65,13 @@ class DownloadService : Service() {
             if (holders > 0) manager(context).notify(3, notification(context, text, fraction))
         }
 
-        /** LightTouch is back on screen, where the Store shows how the installs went. */
+        /** Chestnut is back on screen, where the Store shows how the installs went. */
         fun clearFinished(context: Context) = manager(context).cancel(4)
 
         /** A notification that stays after the service is gone: how a queue of installs ended. */
         fun finished(context: Context, text: String) {
             manager(context).notify(4, Notification.Builder(context, "installed").setSmallIcon(android.R.drawable.stat_sys_download_done)
-                .setContentTitle("LightTouch").setContentText(text).setContentIntent(launch(context)).setAutoCancel(true).build())
+                .setContentTitle("Chestnut").setContentText(text).setContentIntent(launch(context)).setAutoCancel(true).build())
         }
     }
 }

@@ -128,7 +128,7 @@ internal data class RangeStats(val frames: Int, val seconds: Float, val avgFps: 
     }
 }
 
-/** Write the selected range as a zip in Downloads/LightTouch; returns its content URI. */
+/** Write the selected range as a zip in Downloads/Chestnut; returns its content URI. */
 internal fun saveHitchReport(context: Context, data: HitchData, from: Long, to: Long): Uri {
     val stats = RangeStats.of(data.framesIn(from, to))
     val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(java.util.Date())
@@ -138,7 +138,7 @@ internal fun saveHitchReport(context: Context, data: HitchData, from: Long, to: 
     val name = "lighttouch-hitch-${if (app.isEmpty()) "" else "$app-"}$stamp.zip"
     val values = ContentValues().apply {
         put(MediaStore.Downloads.DISPLAY_NAME, name); put(MediaStore.Downloads.MIME_TYPE, "application/zip")
-        put(MediaStore.Downloads.RELATIVE_PATH, "Download/LightTouch"); put(MediaStore.Downloads.IS_PENDING, 1)
+        put(MediaStore.Downloads.RELATIVE_PATH, "Download/Chestnut"); put(MediaStore.Downloads.IS_PENDING, 1)
     }
     val resolver = context.contentResolver
     val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("Cannot create the report in Downloads")
@@ -146,8 +146,8 @@ internal fun saveHitchReport(context: Context, data: HitchData, from: Long, to: 
         resolver.openOutputStream(uri)?.use { raw -> ZipOutputStream(raw).use { zip ->
             fun entry(path: String, write: (java.io.OutputStream) -> Unit) { zip.putNextEntry(ZipEntry(path)); write(zip); zip.closeEntry() }
             entry("summary.txt") { out -> out.write(buildString {
-                appendLine("LightTouch hitch report  ${java.util.Date()}")
-                appendLine("Android ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, LightTouch ${BuildConfig.VERSION_NAME}")
+                appendLine("Chestnut hitch report  ${java.util.Date()}")
+                appendLine("Android ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, Chestnut ${BuildConfig.VERSION_NAME}")
                 appendLine("App in front: " + if (data.appName.isEmpty() && data.bundleId.isEmpty()) "unknown (the guest tools did not answer)"
                     else "${data.appName} (${data.bundleId})")
                 appendLine("Selection: ${String.format(Locale.ROOT, "%.3f", (from - data.startNs) / 1e9)} s to ${String.format(Locale.ROOT, "%.3f", (to - data.startNs) / 1e9)} s of the timeline (CLOCK_MONOTONIC $from..$to)")

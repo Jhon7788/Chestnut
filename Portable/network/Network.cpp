@@ -1,4 +1,4 @@
-// Shared LightTouch HTTP/TLS and Wayback backend. SPDX-License-Identifier: GPL-2.0-or-later
+// Shared Chestnut HTTP/TLS and Wayback backend. SPDX-License-Identifier: GPL-2.0-or-later
 #include "Network.hpp"
 #include "AppleRoots.hpp"
 #include <openssl/ssl.h>
@@ -646,7 +646,7 @@ struct Proxy::State {
             auto now=std::chrono::steady_clock::now();
             {
                 std::lock_guard<std::mutex> guard(gate);
-                if (now<cooldown) return {429,{{"content-type","text/plain"},{"retry-after",std::to_string(std::chrono::duration_cast<std::chrono::seconds>(cooldown-now).count()+1)}},"The Internet Archive asked LightTouch to wait. Try reloading after the wait shown in Retry-After.\n"};
+                if (now<cooldown) return {429,{{"content-type","text/plain"},{"retry-after",std::to_string(std::chrono::duration_cast<std::chrono::seconds>(cooldown-now).count()+1)}},"The Internet Archive asked Chestnut to wait. Try reloading after the wait shown in Retry-After.\n"};
             }
             Reply r;
             try {

@@ -223,7 +223,7 @@ private fun DeviceRow(state: PrepareState, product: String, detail: String, supp
 @Composable
 private fun VersionStep(state: PrepareState) {
     val name = shortProductName(state.productType)
-    Heading("Choose iOS for $name", "Tested versions are checked on LightTouch; the others are yours to try.")
+    Heading("Choose iOS for $name", "Tested versions are checked on Chestnut; the others are yours to try.")
     val firmwares = state.catalog.filter { it.productType == state.productType }.sortedWith(versionOrder.reversed())
     val betas = firmwares.count { it.prerelease.isNotEmpty() }
     val shown = firmwares.filter { it.prerelease.isEmpty() || state.showBetas }
@@ -319,7 +319,7 @@ private fun ColumnScope.FilesStep(state: PrepareState, busy: Boolean, onChooseIp
             enabled = jailbreakUnavailable == null) { if (!busy) state.jailbreak = it }
     }
     val cost = preparationCost(firmware)
-    Text("Takes ${cost.time} and needs about ${cost.space} free. " + cost.note.ifEmpty { "You can leave LightTouch while it works." },
+    Text("Takes ${cost.time} and needs about ${cost.space} free. " + cost.note.ifEmpty { "You can leave Chestnut while it works." },
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(Modifier.height(20.dp))
     val fetching = state.autoPrepare || IpswDownload.running || state.romChecking
@@ -379,7 +379,7 @@ private fun Progress(state: PrepareState, preparing: Boolean, busy: Boolean, onP
                 if (total > 0 && done > 0) LinearProgressIndicator(progress = { (done.toFloat() / total).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
                 else LinearProgressIndicator(Modifier.fillMaxWidth())
                 Spacer(Modifier.height(12.dp))
-                Text("This takes ${preparationCost(firmware).time}. You can leave LightTouch; preparation continues in the background.",
+                Text("This takes ${preparationCost(firmware).time}. You can leave Chestnut; preparation continues in the background.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(24.dp))
                 OutlinedButton(onClick = onCancel, enabled = phase != "cancelling", modifier = Modifier.testTag("cancel_preparation")) { Text("Cancel") }

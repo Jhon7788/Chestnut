@@ -254,7 +254,7 @@ impl Handler for Front {
     type Error = russh::Error;
 
     async fn authentication_banner(&mut self) -> Result<Option<String>, Self::Error> {
-        Ok(self.upstream.as_ref().err().map(|e| format!("LightTouch: {e}\n")))
+        Ok(self.upstream.as_ref().err().map(|e| format!("Chestnut: {e}\n")))
     }
 
     async fn auth_password(&mut self, user: &str, password: &str) -> Result<Auth, Self::Error> {

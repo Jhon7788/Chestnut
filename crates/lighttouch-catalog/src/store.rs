@@ -120,7 +120,7 @@ impl StoreApp {
             "Needs hardware this device doesn't have"
         } else {
             match reason {
-                "encrypted" => "Encrypted, so it can't run in LightTouch",
+                "encrypted" => "Encrypted, so it can't run in Chestnut",
                 "unavailable" => "Download no longer available",
                 "not_analyzed" => "Not checked for compatibility yet",
                 _ => "Not compatible with this device",
@@ -229,7 +229,7 @@ fn request(
                         _ => {
                             let to = https_host(location).unwrap_or_else(|| location.chars().take(80).collect());
                             return fail(format!(
-                                "Legacy Store sent the download to {to:?}, which LightTouch doesn't accept."
+                                "Legacy Store sent the download to {to:?}, which Chestnut doesn't accept."
                             ));
                         }
                     }
@@ -478,7 +478,7 @@ pub fn download(
     let result = (|| {
         let partial = dir.join("download.partial");
         if !accepts_download(&current.download_url) {
-            return fail("Legacy Store named a download LightTouch doesn't accept.");
+            return fail("Legacy Store named a download Chestnut doesn't accept.");
         }
         let response = request(&current.download_url, false, Some(accepts_download))?;
         let mut body = response.into_body().into_reader();

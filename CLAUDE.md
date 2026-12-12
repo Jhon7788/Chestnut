@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-LightTouch runs classic iPhone OS / iOS devices (iPod touch 1G–4G, iPhone to iPhone 5, iPad) in an emulator on
+Chestnut (formerly LightTouch; internal names such as `lighttouch-*` crates, `org.lighttouch.android`, `LIGHTTOUCH_*` variables and paths inside prepared devices keep the old name on purpose) runs classic iPhone OS / iOS devices (iPod touch 1G–4G, iPhone to iPhone 5, iPad) in an emulator on
 Android, Linux, Windows and macOS. Start with `README.md`, `CONTRIBUTING.md` (layout, tests, style, rules),
 `docs/DESKTOP.md` and `docs/BUILDING.md`; prefer them over the older `Portable/README.md`, `Android/README.md` and the
 `Android/*.md` acceptance notes, which describe earlier states.
@@ -45,11 +45,11 @@ environment or an untracked `scripts/build.env`; `docs/BUILDING.md` lists them.
 **macOS CI replaces the Mac for Mac-only builds**, so no local Mac is needed:
 
 ```sh
-gh workflow run guest-package.yml -R blake-lucas/LightTouch -f engine_ref=<qemu-ios sha or branch>   # guest tools
-gh run download <run id> -R blake-lucas/LightTouch -n guest-tools -D DIR   # the set LT_GUEST_TOOLS takes
-gh workflow run release-build.yml -R blake-lucas/LightTouch --ref develop -f engine_ref=<sha> \
+gh workflow run guest-package.yml -R blake-lucas/Chestnut -f engine_ref=<qemu-ios sha or branch>   # guest tools
+gh run download <run id> -R blake-lucas/Chestnut -n guest-tools -D DIR   # the set LT_GUEST_TOOLS takes
+gh workflow run release-build.yml -R blake-lucas/Chestnut --ref develop -f engine_ref=<sha> \
     -f guest_tools_run=<guest-package run id> -f platforms=android,desktop,macos
-gh workflow run ltbench.yml -R blake-lucas/LightTouch     # LTBench.ipa
+gh workflow run ltbench.yml -R blake-lucas/Chestnut     # LTBench.ipa
 ```
 
 `guest-package.yml` builds `armv6.itpack`/`armv7.itpack` and the full guest-tools set (artifact `guest-tools`) from

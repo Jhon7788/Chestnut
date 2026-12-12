@@ -1,18 +1,18 @@
 name: Bug report
-description: LightTouch itself doesn't work the way it should (starting a device, input, sound, the Store, crashes)
+description: Chestnut itself doesn't work the way it should (starting a device, input, sound, the Store, crashes)
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: >
-        Thanks for reporting! The most useful thing you can attach is LightTouch's logs: right after the problem,
-        open **Settings › Diagnostics › Export logs** and attach the zip below. LightTouch keeps the logs of the
-        current and the previous run only, so export before starting the device or reopening LightTouch more than
+        Thanks for reporting! The most useful thing you can attach is Chestnut's logs: right after the problem,
+        open **Settings › Diagnostics › Export logs** and attach the zip below. Chestnut keeps the logs of the
+        current and the previous run only, so export before starting the device or reopening Chestnut more than
         once. If preparing a device failed, use the **Device preparation** form instead.
   - type: input
     id: version
     attributes:
-      label: LightTouch version
+      label: Chestnut version
       description: From Settings › About, or the release you downloaded (for example "v0.0.15").
     validations:
       required: true
@@ -46,8 +46,8 @@ body:
     attributes:
       label: What happened
       description: >
-        What you did, what you expected, and what happened instead. If LightTouch showed an error, paste its text.
-        If iOS stopped or LightTouch closed, say what was on screen just before.
+        What you did, what you expected, and what happened instead. If Chestnut showed an error, paste its text.
+        If iOS stopped or Chestnut closed, say what was on screen just before.
     validations:
       required: true
   - type: textarea
@@ -68,11 +68,11 @@ body:
     attributes:
       label: Logs
       description: >
-        Drag the zip from **Settings › Diagnostics › Export logs** here. It holds LightTouch's and the emulator's
+        Drag the zip from **Settings › Diagnostics › Export logs** here. It holds Chestnut's and the emulator's
         logs, iOS's console, and a summary of your phone or computer (model, OS, GPU) and devices. It leaves out
         your files, firmware and personal details, and replaces your user folder with `~`; it does include the names
         you gave your devices, so look through it first if that matters to you.
-      placeholder: Drop the LightTouch-logs-....zip file here
+      placeholder: Drop the Chestnut-logs-....zip file here
     validations:
       required: true
   - type: textarea

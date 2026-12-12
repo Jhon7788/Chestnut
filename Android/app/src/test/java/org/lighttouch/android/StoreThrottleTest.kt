@@ -30,8 +30,8 @@ class StoreThrottleTest {
         t.answered(429, "12")
         val e = assertThrows(StoreThrottle.Paused::class.java) { t.enter(patient = false) }
         assertEquals(12 * s, e.leftNs)
-        assertEquals("Legacy Store asked LightTouch to slow down. Try again in 12 seconds.", e.message)
+        assertEquals("Legacy Store asked Chestnut to slow down. Try again in 12 seconds.", e.message)
     }
 
-    @Test fun theMessageRoundsUp() = assertEquals("Legacy Store asked LightTouch to slow down. Try again in 2 seconds.", StoreThrottle.slowDown(1_500_000_000L))
+    @Test fun theMessageRoundsUp() = assertEquals("Legacy Store asked Chestnut to slow down. Try again in 2 seconds.", StoreThrottle.slowDown(1_500_000_000L))
 }

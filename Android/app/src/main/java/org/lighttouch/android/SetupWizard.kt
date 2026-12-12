@@ -36,7 +36,7 @@ internal class SetupState {
 
 /**
  * First launch: a welcome that leads into preparing a device from an IPSW on the phone (PrepareScreen), and the
- * "ready" screen a preparation ends on, offering to start the device. Guest tools come with LightTouch.
+ * "ready" screen a preparation ends on, offering to start the device. Guest tools come with Chestnut.
  */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
@@ -72,15 +72,15 @@ private fun Welcome(onPrepare: () -> Unit, onImport: () -> Unit) {
             Icon(LtIcons.Phone, null, Modifier.size(38.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
         }
         Spacer(Modifier.height(28.dp))
-        Text("LightTouch", style = MaterialTheme.typography.headlineLarge)
+        Text("Chestnut", style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.height(8.dp))
         Text("Classic iPod touch and iPhone software, running on your phone.", style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(36.dp))
-        Text("LightTouch sets up a device for you, right on this phone:", style = MaterialTheme.typography.bodyMedium)
+        Text("Chestnut sets up a device for you, right on this phone:", style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(16.dp))
         Need(LtIcons.Phone, "Choose a device and iOS version", "The iPod touch 2G on iOS 3.1.3 is the easiest place to start")
-        Need(LtIcons.Download, "LightTouch downloads it", "iOS comes from Apple, or the Internet Archive when Apple no longer has it")
+        Need(LtIcons.Download, "Chestnut downloads it", "iOS comes from Apple, or the Internet Archive when Apple no longer has it")
         Need(LtIcons.Layers, "And prepares it", "From a minute to half an hour, with 1.5 to 10 GB free")
         Spacer(Modifier.height(40.dp))
         Button(onClick = onPrepare, modifier = Modifier.align(Alignment.CenterHorizontally).height(52.dp).testTag("setup_start"), contentPadding = PaddingValues(horizontal = 32.dp)) {

@@ -30,7 +30,7 @@ internal object LogExport {
 
     fun build(context: Context, inputs: Inputs): File {
         val time = Date()
-        val name = "LightTouch-logs-${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(time)}.zip"
+        val name = "Chestnut-logs-${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(time)}.zip"
         val dir = File(context.cacheDir, "log-exports").apply { listFiles()?.forEach { it.delete() }; mkdirs() }
         val zip = File(dir, name)
         val logs = Logs.dir(context)
@@ -47,7 +47,7 @@ internal object LogExport {
             Logs.files(logs, name, previous).takeIf { it.isNotEmpty() }?.let { ByteArrayOutputStream().also { out -> Logs.copyTo(it, out) }.toByteArray() }
 
         add("app.log", log("app", false), "empty")
-        add("app-previous.log", log("app", true), "LightTouch hasn't opened before this run since the update")
+        add("app-previous.log", log("app", true), "Chestnut hasn't opened before this run since the update")
         add("engine.log", log("engine", false), "no device has started since the update")
         add("engine-previous.log", log("engine", true), "no earlier device start")
         add("guest-serial.log", tail(File(logs, "guest-serial.log"), SERIAL_TAIL), "no device has started since the update")
@@ -88,10 +88,10 @@ internal object LogExport {
     }
 
     private fun summary(context: Context, inputs: Inputs, time: Date) = buildString {
-        appendLine("LightTouch logs, exported ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(time)}")
-        appendLine("See docs/LOGS.md in the LightTouch repository for what each file holds.")
+        appendLine("Chestnut logs, exported ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(time)}")
+        appendLine("See docs/LOGS.md in the Chestnut repository for what each file holds.")
         appendLine()
-        appendLine("LightTouch ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), commit ${BuildConfig.GIT_COMMIT}, ${if (BuildConfig.DEBUG) "debug" else "release"} build" +
+        appendLine("Chestnut ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), commit ${BuildConfig.GIT_COMMIT}, ${if (BuildConfig.DEBUG) "debug" else "release"} build" +
             if (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) ", debuggable" else "")
         appendLine("Phone: ${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE}), Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         appendLine("Build: ${Build.FINGERPRINT}")
@@ -107,7 +107,7 @@ internal object LogExport {
         val network = NetworkConfiguration.load(context)
         appendLine("  network = ${if (network.enabled) "on (${network.route.label}${if (network.route == NetworkRoute.ARCHIVE) " ${network.archiveDate}" else ""}, local network ${network.localNetwork})" else "off"}")
         appendLine()
-        appendLine("Devices (${inputs.devices.size}); LightTouch's device state: ${inputs.status}")
+        appendLine("Devices (${inputs.devices.size}); Chestnut's device state: ${inputs.status}")
         for (device in inputs.devices) {
             val lock = File(context.filesDir, "library/records/${device.id}/base/device.lock.json").takeIf { it.isFile }?.readText() ?: ""
             // The lock doesn't record the choice itself; a jailbroken system lists Cydia's bootstrap (as the desktop reads it).
@@ -127,7 +127,7 @@ internal object LogExport {
         return synchronized(this) { result }
     }
 
-    /** The GPU as LightTouch's own GL context sees it: the driver the engine draws with ("platform" graphics). */
+    /** The GPU as Chestnut's own GL context sees it: the driver the engine draws with ("platform" graphics). */
     private fun gpu(): List<String> {
         val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
         return try {
@@ -156,7 +156,7 @@ internal object LogExport {
         // No eglTerminate: the display is the process's one, which the UI's renderer may share.
     }
 
-    /** LightTouch's own Android log (an app reads only its own): its processes, the GPU driver in them, crashes. */
+    /** Chestnut's own Android log (an app reads only its own): its processes, the GPU driver in them, crashes. */
     private fun logcat(): ByteArray? = try {
         val process = ProcessBuilder("logcat", "-d", "-v", "threadtime", "-b", "main,system,crash").redirectErrorStream(true).start()
         val ring = ArrayDeque<ByteArray>(); var held = 0L
@@ -172,7 +172,7 @@ internal object LogExport {
         ByteArrayOutputStream().also { out -> ring.forEach { out.write(it) } }.toByteArray()
     } catch (_: Exception) { null }
 
-    /** How LightTouch's processes ended lately, as Android recorded it. */
+    /** How Chestnut's processes ended lately, as Android recorded it. */
     private fun exits(context: Context): String? {
         if (Build.VERSION.SDK_INT < 30) return null
         val stamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
@@ -256,7 +256,7 @@ internal object LogExport {
     }
 }
 
-/** Diagnostics that used to pile up, trimmed when LightTouch opens (docs/LOGS.md, Housekeeping). */
+/** Diagnostics that used to pile up, trimmed when Chestnut opens (docs/LOGS.md, Housekeeping). */
 internal object Housekeeping {
     fun run(context: Context) = try {
         val files = context.filesDir

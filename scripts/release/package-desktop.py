@@ -5,15 +5,15 @@
         --guest-tools DIR [--lib FILE_OR_DIR]... [--notices GROUP=DIR]... [--group-source GROUP=URL]... [--source-reference URL] [--zip] [--appimage TOOLS]
         [--onefile]
 
-OUT/                    lighttouch[.exe]; Linux also gets LightTouch, a launcher that puts lib/ on the library path
+OUT/                    lighttouch[.exe]; Linux also gets Chestnut, a launcher that puts lib/ on the library path
 OUT/resources/          the engine, firmwarekit, the USB bridge, guest-tools/ (and on Windows, every --lib DLL)
 OUT/lib/                (Linux) the --lib shared libraries the engine and the USB bridge need
 OUT/resources/licenses/ frontend/ and firmware/ (stage-notices.py for the app and firmwarekit on this target),
                         plus each --notices GROUP (engine, usb), copied with a manifest.json in the schema
                         lighttouch_model::notices reads; its source link is --group-source, else
-                        --source-reference (LightTouch's)
+                        --source-reference (Chestnut's)
 
-macOS (run on a Mac; OUT is LightTouch.app): the app in Contents/MacOS, the resources in Contents/Resources, and the
+macOS (run on a Mac; OUT is Chestnut.app): the app in Contents/MacOS, the resources in Contents/Resources, and the
 non-system dylibs the engine and the USB bridge load (Homebrew's, or @rpath ones beside the binary they came from, like
 the LightTouchMac bridge's libimobiledevice) copied into Contents/Frameworks with their install names rewritten; each one's licence files from its Homebrew keg join the engine group's notices. The bundle is signed
 ad hoc.
@@ -45,7 +45,7 @@ INFO_PLIST = """<?xml version="1.0" encoding="UTF-8"?>
 	<key>CFBundleIdentifier</key>
 	<string>org.lighttouch.LightTouch</string>
 	<key>CFBundleName</key>
-	<string>LightTouch</string>
+	<string>Chestnut</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -67,7 +67,7 @@ exec "$APPDIR/usr/bin/lighttouch" "$@"
 """
 DESKTOP = """[Desktop Entry]
 Type=Application
-Name=LightTouch
+Name=Chestnut
 Comment=Run iPod touch and iPhone systems from an IPSW
 Exec=AppRun
 Icon=lighttouch
@@ -118,7 +118,7 @@ def main():
     a.add_argument("--lib", type=Path, action="append", default=[], help="a library, or a folder of them")
     a.add_argument("--notices", action="append", default=[], metavar="GROUP=DIR")
     a.add_argument("--group-source", action="append", default=[], metavar="GROUP=URL")
-    a.add_argument("--source-reference", default="https://github.com/blake-lucas/LightTouch")
+    a.add_argument("--source-reference", default="https://github.com/blake-lucas/Chestnut")
     a.add_argument("--zip", action="store_true")
     a.add_argument("--appimage", type=Path, metavar="TOOLS", help="appimagetool-x86_64.AppImage and runtime-x86_64")
     a.add_argument("--onefile", action="store_true", help="(Windows) also write OUT.exe with the resources inside")
@@ -161,8 +161,8 @@ def main():
     elif windows:
         check_imports([args.out / "lighttouch.exe", *res.glob("*.exe"), *res.glob("*.dll")])
     else:
-        (args.out / "LightTouch").write_text(LAUNCHER)
-        (args.out / "LightTouch").chmod(0o755)
+        (args.out / "Chestnut").write_text(LAUNCHER)
+        (args.out / "Chestnut").chmod(0o755)
 
     licenses = res / "licenses"
     stage = REPO / "crates/lighttouch-firmware/stage-notices.py"
@@ -327,7 +327,7 @@ def appimage(out, tools):
     work = out.parent / (out.name + ".appimage-work")
     if work.exists():
         shutil.rmtree(work)
-    appdir = work / "LightTouch.AppDir"
+    appdir = work / "Chestnut.AppDir"
     copy(out / "lighttouch", appdir / "usr/bin/lighttouch", 0o755)
     shutil.copytree(out / "resources", appdir / "usr/lib/lighttouch")
     if (out / "lib").is_dir():

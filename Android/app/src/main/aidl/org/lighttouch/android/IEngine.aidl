@@ -13,7 +13,7 @@ interface IEngine {
     /** importPrepared for this app's own firmwarekit output: moved in as the base, not copied or hashed again. */
     String adoptPrepared(String source, String displayName, String rom);
     Bundle importProgress();
-    /** Write a stopped device to [destination] as a device file (a zip another LightTouch imports): the error or "".
+    /** Write a stopped device to [destination] as a device file (a zip another Chestnut imports): the error or "".
      *  Progress through importProgress(); cancelTransfer() stops it. */
     String exportDevice(String recordId, in ParcelFileDescriptor destination, String app);
     /** Add the device in the device file [input] as a new device: error ("" when it worked), id and name. */

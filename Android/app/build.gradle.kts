@@ -38,7 +38,7 @@ android {
     buildTypes { getByName("debug") { isDebuggable = providers.gradleProperty("debuggable").orElse("true").get().toBoolean() } }
     // -Pprofileable=true lets simpleperf attach from adb shell to a non-debuggable build (perf runs only).
     defaultConfig { manifestPlaceholders["profileable"] = providers.gradleProperty("profileable").orElse("false").get() }
-    defaultConfig { manifestPlaceholders["appLabel"] = providers.gradleProperty("appLabel").orElse("LightTouch").get() }
+    defaultConfig { manifestPlaceholders["appLabel"] = providers.gradleProperty("appLabel").orElse("Chestnut").get() }
     buildFeatures { compose = true; aidl = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
@@ -189,7 +189,7 @@ val sourceRevision = providers.gradleProperty("sourceRevision").orElse(
         .standardOutput.asText.map { it.trim() }
 )
 val sourceReference = providers.gradleProperty("sourceReference").orElse(
-    sourceRevision.map { "https://github.com/blake-lucas/LightTouch/tree/$it" }
+    sourceRevision.map { "https://github.com/blake-lucas/Chestnut/tree/$it" }
 )
 // firmwarekit, the preparer every port shares (-PfirmwareKitDir: scripts/build.sh firmwarekit-android): it ships as an
 // executable in nativeLibraryDir, with the notices of what it links. Its preparation boots load the APK's engine

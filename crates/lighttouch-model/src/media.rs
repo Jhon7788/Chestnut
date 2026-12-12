@@ -478,7 +478,7 @@ impl Worker {
         let (reply, answer) = std::sync::mpsc::channel();
         self.commits
             .send(CommitRequest { record: self.record.clone(), photo, id: staging, reply })
-            .map_err(|_| "LightTouch is closing.".to_string())?;
+            .map_err(|_| "Chestnut is closing.".to_string())?;
         match answer.recv() {
             Ok(Ok(Committed::Imported)) => Ok(format!("Added to {destination}")),
             Ok(Ok(Committed::Already)) => Ok(format!("Already in {destination}")),

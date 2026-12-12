@@ -112,7 +112,7 @@ internal fun DevicesSheet(host: GuestHost, onDismiss: () -> Unit) {
                         onExport = { onDismiss(); host.exportDevice(device) })
                     }
                 }
-                // Add device, with a ⋮ for the other way in: a device exported by LightTouch on another phone or computer
+                // Add device, with a ⋮ for the other way in: a device exported by Chestnut on another phone or computer
                 // (allowed while one runs, so the ⋮ stays live when Add device is dimmed).
                 item(key = AddDeviceKey) {
                     val canImport = !host.busy && host.transfer == null

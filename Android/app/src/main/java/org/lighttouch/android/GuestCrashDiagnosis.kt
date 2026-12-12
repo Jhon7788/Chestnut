@@ -43,7 +43,7 @@ internal object GuestCrashDiagnosis {
         // An entry point that answered nothing is the stronger evidence of the two, so it wins wherever it is.
         engine.asReversed().firstNotNullOfOrNull { Regex("""UNHANDLED (\w+) \(id (\d+)\)""").find(it) }
             ?.let { return "The emulator's log shows the app called ${it.groupValues[1]} (id ${it.groupValues[2]}), a " +
-                "graphics function LightTouch doesn't support yet, and got 0 back. If the app crashed right after, " +
+                "graphics function Chestnut doesn't support yet, and got 0 back. If the app crashed right after, " +
                 "that is the likely cause." }
         // draw-error is the app's own GL error, reported back to it as on hardware; common and rarely fatal.
         engine.asReversed().firstNotNullOfOrNull { Regex("""REFUSED (?!draw-error)(\S+)""").find(it) }

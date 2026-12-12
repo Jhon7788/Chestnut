@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build, package and publish a LightTouch release for every platform. Each step works in a release
+# Build, package and publish a Chestnut release for every platform. Each step works in a release
 # workspace ($LT_RELEASE_ROOT/release-X.Y.Z) from worktrees of the release tags, so the checkouts you
 # work in are never built from. See docs/BUILDING.md, "Release builds".
 #
@@ -57,7 +57,7 @@ case "$1" in -h|--help) sed -n 2,23p "$0"; exit 0 ;; esac
 VER=${1#v}; V=v$VER; shift
 R=$LT_RELEASE_ROOT/release-$VER
 OUTD=$R/out
-GH_APP=https://github.com/blake-lucas/LightTouch.git
+GH_APP=https://github.com/blake-lucas/Chestnut.git
 GH_ENGINE=https://github.com/blake-lucas/qemu-ios.git
 # Subprojects meson would download; copied in from $QEMU_IOS (git ignores them).
 SUBPROJECTS="berkeley-softfloat-3 berkeley-testfloat-3 keycodemapdb dtc slirp"
@@ -114,9 +114,9 @@ step_android() {
     # A release engine converts media: its prefix must have libx264 (build-deps.py from 0.0.16 on).
     need "$LT_INPUTS/backend/deps/arm64-v8a/prefix/lib/libx264.a" "an Android dependency prefix with libx264"
     QEMU_IOS="$R/engine" LT_GUEST_TOOLS="$LT_GUEST_TOOLS" LT_DEBUGGABLE=false \
-        LT_SOURCE_REFERENCE="${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/LightTouch/tree/$V}" \
+        LT_SOURCE_REFERENCE="${LT_SOURCE_REFERENCE:-https://github.com/blake-lucas/Chestnut/tree/$V}" \
         bash "$R/app/scripts/build.sh" --clean android
-    local apk=$OUTD/LightTouch-$V-android-arm64.apk aapt
+    local apk=$OUTD/Chestnut-$V-android-arm64.apk aapt
     cp "$R/app/build/android/LightTouch-debug.apk" "$apk"
     aapt=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt | tail -1)
     if "$aapt" dump xmltree "$apk" AndroidManifest.xml | grep -q 'android:debuggable.*0xffffffff'; then
@@ -197,7 +197,7 @@ step_desktop() {
     bash "$R/app/scripts/release/build-desktop-linux.sh" > "$R/desktop-linux.log" 2>&1 ||
         { tail -30 "$R/desktop-linux.log" >&2; exit 1; }
     # The engine and the USB bridge from the linux step, with the libraries they load beyond the base system.
-    python3 "$R/app/scripts/release/package-desktop.py" "$d/LightTouch-$V-Linux-x86_64" --os linux \
+    python3 "$R/app/scripts/release/package-desktop.py" "$d/Chestnut-$V-Linux-x86_64" --os linux \
         --app "$R/app/target/bullseye/release/lighttouch" --firmwarekit "$R/app/target/bullseye/release/firmwarekit" \
         --engine "$a/libqemu-arm.so" --usbmuxd "$a/usbmuxd-qemu" --guest-tools "$tools" \
         --lib "$a/lib" --lib "$R/app/target/bullseye/sdl" --notices "engine=$d/notices-linux-engine" --notices "usb=$n/linux/usb" \
@@ -224,12 +224,12 @@ step_desktop() {
         usb=$R/app/build/windows/usb
     fi
     local services=$usb/bin
-    python3 "$R/app/scripts/release/package-desktop.py" "$d/LightTouch-$V-Windows-x86_64" --os windows \
+    python3 "$R/app/scripts/release/package-desktop.py" "$d/Chestnut-$V-Windows-x86_64" --os windows \
         --app "$w/lighttouch.exe" --firmwarekit "$w/firmwarekit.exe" --engine "$d/win-engine/libqemu-arm.dll" \
         --usbmuxd "$services/lighttouch-usbmuxd.exe" --guest-tools "$tools" --lib "$services" --lib "$d/win-runtime" \
         --notices "engine=$d/notices-windows-engine" --notices "usb=$usb/licenses" --group-source "engine=$GH_ENGINE" --onefile \
         > "$R/desktop-windows-package.log" 2>&1 || { tail -30 "$R/desktop-windows-package.log" >&2; exit 1; }
-    cp "$d/LightTouch-$V-Linux-x86_64.AppImage" "$d/LightTouch-$V-Windows-x86_64.exe" "$OUTD/"
+    cp "$d/Chestnut-$V-Linux-x86_64.AppImage" "$d/Chestnut-$V-Windows-x86_64.exe" "$OUTD/"
     ls -1 "$OUTD"/*.AppImage "$OUTD"/*Windows*.exe
 }
 
@@ -240,7 +240,7 @@ mac_get() { if [ "$LT_MAC" = local ]; then cp "$HOME/$1" "$2"; else scp -q "$LT_
 
 step_macos() {
     [ -n "$LT_MAC" ] || { echo "the macOS build runs on a Mac: set LT_MAC=user@host (or local on one)" >&2; exit 1; }
-    local m="$LT_MAC_ROOT/LightTouch-Release-$VER" out=LightTouch-$V-macOS-arm64 app_rev engine_rev
+    local m="$LT_MAC_ROOT/LightTouch-Release-$VER" out=Chestnut-$V-macOS-arm64 app_rev engine_rev
     local tools=${LT_GUEST_TOOLS:-$R/app/build/firmware-tools} n=$LT_DESKTOP_NOTICES ff x264
     need "$tools" "guest tools"; need "$LT_FFMPEG_ARCHIVE" "FFmpeg 9.0.1 archive"; need "$LT_X264_ARCHIVE" "x264 archive"
     need "$n/linux/engine/qemu-ios" "engine notices"; need "$n/linux/usb" "USB bridge notices"
@@ -263,16 +263,16 @@ step_macos() {
         brew list sdl3 > /dev/null 2>&1 || brew install sdl3 > /dev/null
         (cd app && caffeinate -s cargo build --release --locked -p lighttouch -p lighttouch-firmware \
             --features lighttouch-services/vendored-openssl) > app.log 2>&1 || { tail -30 app.log; exit 1; }
-        $LT_MAC_PYTHON -B app/scripts/release/package-desktop.py \$PWD/LightTouch.app --os macos --app app/target/release/lighttouch \
+        $LT_MAC_PYTHON -B app/scripts/release/package-desktop.py \$PWD/Chestnut.app --os macos --app app/target/release/lighttouch \
             --firmwarekit app/target/release/firmwarekit --engine engine/libqemu-arm.dylib --usbmuxd '$LT_MAC_VENDOR/MacOS/usbmuxd' \
             --guest-tools guest-tools --lib \$(brew --prefix sdl2)/lib/libSDL2-2.0.0.dylib --lib \$(brew --prefix sdl3)/lib/libSDL3.dylib \
             --notices engine=\$PWD/notices/engine --notices usb=\$PWD/notices/usb \
             --group-source engine=$GH_ENGINE > package.log 2>&1 || { tail -30 package.log; exit 1; }
-        codesign --verify --deep --strict LightTouch.app
+        codesign --verify --deep --strict Chestnut.app
         # Homebrew's SDL2 is sdl2-compat, which loads SDL 3 as it loads, from beside it (@loader_path/libSDL3.dylib), and
         # aborts without it: the app quit as the Controls window opened. Load the bundled one as the app would.
-        $LT_MAC_PYTHON -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1])' LightTouch.app/Contents/Frameworks/libSDL2-2.0.0.dylib
-        ditto -c -k --keepParent LightTouch.app $out.zip"
+        $LT_MAC_PYTHON -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1])' Chestnut.app/Contents/Frameworks/libSDL2-2.0.0.dylib
+        ditto -c -k --keepParent Chestnut.app $out.zip"
     mac_get "$m/$out.zip" "$OUTD/"
     echo "$OUTD/$out.zip"
 }
@@ -289,8 +289,8 @@ step_publish() {
     need "$notes" "release notes"
     grep -q CHECKSUMS "$notes" && { echo "run finish first: NOTES.md has no checksums" >&2; exit 1; }
     title=$(head -1 "$notes" | sed 's/^# *//')
-    for f in LightTouch-$V-android-arm64.apk LightTouch-$V-Linux-x86_64.AppImage LightTouch-$V-Windows-x86_64.exe \
-             LightTouch-$V-macOS-arm64.zip armv6.itpack armv7.itpack LightTouch-$V-source.tar.gz qemu-ios-$V-source.tar.gz \
+    for f in Chestnut-$V-android-arm64.apk Chestnut-$V-Linux-x86_64.AppImage Chestnut-$V-Windows-x86_64.exe \
+             Chestnut-$V-macOS-arm64.zip armv6.itpack armv7.itpack Chestnut-$V-source.tar.gz qemu-ios-$V-source.tar.gz \
              SHA256SUMS RELEASE-MANIFEST.json LICENSE.txt; do need "$OUTD/$f" "package"; assets+=("$OUTD/$f"); done
     (cd "$OUTD" && sha256sum -c --quiet SHA256SUMS)
     git -C "$REPO" push -q origin "$V"

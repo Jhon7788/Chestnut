@@ -1047,7 +1047,7 @@ fn info_tab(app: &mut App, ui: &mut Ui) {
             });
         }
         if let Some(s) = details::board_specs(&device.board) {
-            let note = "As on the real device; LightTouch emulates it, so speed depends on your computer.";
+            let note = "As on the real device; Chestnut emulates it, so speed depends on your computer.";
             section(ui, &p, "Hardware", Some(note), |ui| {
                 fact(ui, &p, "Chip", s.chip);
                 fact(ui, &p, "CPU", s.cpu);
@@ -1079,7 +1079,7 @@ fn info_tab(app: &mut App, ui: &mut Ui) {
                 }
             }
         });
-        section(ui, &p, "LightTouch", None, |ui| {
+        section(ui, &p, "Chestnut", None, |ui| {
             if let Some(serial) = f.tools_serial {
                 let verdict = f.tools_verdict.as_deref().filter(|v| *v != "good");
                 let tools = verdict.map_or(format!("Serial {serial}"), |v| format!("Serial {serial} ({v})"));

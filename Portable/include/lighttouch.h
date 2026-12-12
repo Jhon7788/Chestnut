@@ -151,7 +151,7 @@ typedef struct {
     /* The file to write (made as path.partial, renamed when complete), or NULL to write to fd instead. */
     const char *path;
     int32_t fd;
-    /* Who exported it, for the manifest ("LightTouch 0.0.15 (Android)"). */
+    /* Who exported it, for the manifest ("Chestnut 0.0.15 (Android)"). */
     const char *app;
 } lt_export_config;
 lt_status lt_library_export(lt_library *, const lt_export_config *, lt_import_phase_fn, void *, lt_error *);
@@ -572,7 +572,7 @@ lt_status lt_runtime_guest_cancel(lt_runtime *, uint64_t request_id, lt_error *)
  * device's storage with the saved one: what the guest wrote since is gone. Deleting the record deletes its states. */
 typedef struct {
     uint32_t size, version;
-    char id[40], name[128], app[64]; /* app: who saved it ("LightTouch 0.0.16 (Android)") */
+    char id[40], name[128], app[64]; /* app: who saved it ("Chestnut 0.0.16 (Android)") */
     int64_t created_ms;              /* Unix time */
     uint64_t bytes;                  /* on disk */
     uint32_t thumbnail_width, thumbnail_height;

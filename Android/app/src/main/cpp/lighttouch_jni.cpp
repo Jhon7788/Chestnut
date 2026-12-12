@@ -262,7 +262,7 @@ void window_error(const char *operation,int code) {
     if(!first_window_error_ns)first_window_error_ns=monotonic_ns();
     if(window_log_budget) {
         --window_log_budget;
-        std::fprintf(stderr,"LightTouch Surface %s error=%d generation=%llu format=%d width=%d height=%d stride=%d\n",operation,code,
+        std::fprintf(stderr,"Chestnut Surface %s error=%d generation=%llu format=%d width=%d height=%d stride=%d\n",operation,code,
             static_cast<unsigned long long>(surface_generation),last_buffer_format,last_buffer_width,last_buffer_height,last_buffer_stride);
     }
 }

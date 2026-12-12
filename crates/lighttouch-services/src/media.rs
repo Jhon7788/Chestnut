@@ -231,7 +231,7 @@ pub fn prepare(
     progress: &mut dyn FnMut(f32) -> bool,
 ) -> Result<Prepared, String> {
     let stem = input.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "Untitled".into());
-    let kind = kind_from_name(input).ok_or("LightTouch doesn't add this kind of file.")?;
+    let kind = kind_from_name(input).ok_or("Chestnut doesn't add this kind of file.")?;
     if kind == Kind::Photo {
         let jpeg = out.join("image.jpg");
         photo_jpeg(input, &jpeg, 2048, 16 << 20)?;
@@ -260,7 +260,7 @@ pub fn prepare(
     let _ = std::fs::remove_file(&cover_raw);
     let movie = kind == Kind::Video && probed.video.is_some();
     if probed.audio.is_none() && !movie {
-        return Err("The file has no sound LightTouch can use.".into());
+        return Err("The file has no sound Chestnut can use.".into());
     }
     let mut report =
         |done: u64, total: u64| progress(if total > 0 { (done as f32 / total as f32).min(1.0) } else { 0.0 });

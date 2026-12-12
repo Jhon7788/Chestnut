@@ -37,7 +37,7 @@ BQL waits/holds for the longest frames. `--top 30` increases the number of detai
 ## What is captured
 
 - `metadata.json`: frontmost iOS app response, localized name, bundle ID, start/end timestamps,
-  Android model/build, LightTouch version, worker PID and performance environment switches.
+  Android model/build, Chestnut version, worker PID and performance environment switches.
   New captures also include audio underrun, PCM queue/drop and output counters at start/end.
 - `engine-*-manifest.json`: the APK's build and engine notice/identity manifests.
 - `engine-start.log`: the first 64 KiB of engine setup diagnostics, including graphics initialization.

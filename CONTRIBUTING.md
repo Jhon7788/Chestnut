@@ -1,6 +1,6 @@
-# Contributing to LightTouch
+# Contributing to Chestnut
 
-LightTouch runs a library of emulated legacy iOS devices (iPhone, iPhone 3GS, iPhone 4, iPhone 5, iPod touch 1G to
+Chestnut runs a library of emulated legacy iOS devices (iPhone, iPhone 3GS, iPhone 4, iPhone 5, iPod touch 1G to
 4G and iPad) on Android, Linux, Windows and macOS. Start with [README.md](README.md), [docs/DESKTOP.md](docs/DESKTOP.md) (the
 desktop app) and [docs/BUILDING.md](docs/BUILDING.md).
 

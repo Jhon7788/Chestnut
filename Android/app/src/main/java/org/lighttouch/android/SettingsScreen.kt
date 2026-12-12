@@ -77,7 +77,7 @@ internal fun SettingsScreen(host: GuestHost, onBack: () -> Unit) {
                         s.microphone, "microphone_toggle") { if (it) host.enableMicrophone() else { s.microphone = false; host.applySettings() } }
                 }
                 // Carrier is always shown, so Settings keeps its shape; greyed out with the reason when the device
-                // has no modem LightTouch drives.
+                // has no modem Chestnut drives.
                 SettingsGroup("Connection") {
                     ActionRow(LtIcons.Network, "Network", s.network.summary, tag = "open_network") { networkOpen = true }
                     ActionRow(LtIcons.Place, "Location", locationSummary(s), tag = "open_location") { locationOpen = true }
@@ -95,7 +95,7 @@ internal fun SettingsScreen(host: GuestHost, onBack: () -> Unit) {
                 }
                 // Pausing, and how the emulator trades speed for fewer stalls.
                 SettingsGroup("Running") {
-                    SwitchRow(LtIcons.Play, "Unpause when you return", "iOS pauses while LightTouch is in the background, unless apps are installing. On, it carries on when you come back; off, it waits for you to tap Resume", s.autoResume) { s.autoResume = it }
+                    SwitchRow(LtIcons.Play, "Unpause when you return", "iOS pauses while Chestnut is in the background, unless apps are installing. On, it carries on when you come back; off, it waits for you to tap Resume", s.autoResume) { s.autoResume = it }
                     SwitchRow(LtIcons.Speed, "Fewer pauses when apps open", "The emulator keeps its translated code when an iOS app opens instead of clearing it, so apps open with fewer stalls. Games may run up to about 5% slower. Applies the next time the device starts",
                         s.fewerAppPauses, "fewer_app_pauses") { s.fewerAppPauses = it }
                 }
@@ -118,7 +118,7 @@ internal fun SettingsScreen(host: GuestHost, onBack: () -> Unit) {
                     if (!s.detailedTiming) ActionRow(LtIcons.Save, if (host.profileRecording) "Stop profile recording" else "Record a profile",
                         if (host.profileRecording) host.profileNotice.ifEmpty { "Recording…" } else "Capture engine timing for the app on screen, for tools/perf/profile.py",
                         enabled = !host.profileBusy && (host.running || host.profileRecording), tag = "profile_capture") { host.toggleProfile() }
-                    ActionRow(LtIcons.File, "Export logs", "Saves LightTouch's logs as a zip to attach to a bug report. Leaves out your files and personal details.",
+                    ActionRow(LtIcons.File, "Export logs", "Saves Chestnut's logs as a zip to attach to a bug report. Leaves out your files and personal details.",
                         enabled = !host.logsBusy, tag = "export_logs") { host.exportLogs() }
                 }
                 SettingsGroup("Device") {
@@ -126,13 +126,13 @@ internal fun SettingsScreen(host: GuestHost, onBack: () -> Unit) {
                         "Start ${host.selected?.name} from its saved data after an unclean shutdown, keeping diagnostics", enabled = !host.busy, tag = "recover_guest") { host.recover(); onBack() }
                     ActionRow(LtIcons.Puzzle, "Update guest tools", host.selected?.let { "Install a newer .itpack into ${it.name}; it applies at the next start" } ?: "Select a device first",
                         enabled = host.selected != null && !host.active && !host.busy) { host.pickGuestTools() }
-                    ActionRow(LtIcons.Download, "Prepare from an IPSW", "Choose a device and iOS version; LightTouch downloads Apple's firmware and builds it here",
+                    ActionRow(LtIcons.Download, "Prepare from an IPSW", "Choose a device and iOS version; Chestnut downloads Apple's firmware and builds it here",
                         enabled = !host.active && !host.busy) { host.openPreparation() }
                 }
                 SettingsGroup("About") {
-                    ActionRow(LtIcons.Info, "LightTouch ${BuildConfig.VERSION_NAME}", "Classic iOS for Android") {}
-                    ActionRow(LtIcons.Code, "Source code", "github.com/blake-lucas/LightTouch") {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/blake-lucas/LightTouch")))
+                    ActionRow(LtIcons.Info, "Chestnut ${BuildConfig.VERSION_NAME}", "Classic iOS for Android") {}
+                    ActionRow(LtIcons.Code, "Source code", "github.com/blake-lucas/Chestnut") {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/blake-lucas/Chestnut")))
                     }
                     ActionRow(LtIcons.File, "Open source licenses", null, tag = "open_licenses") { host.openLicenses() }
                 }

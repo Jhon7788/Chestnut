@@ -11,7 +11,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: LightTouch version
+      label: Chestnut version
       description: From Settings › About, or the release you downloaded (for example "v0.0.15").
     validations:
       required: true
@@ -45,7 +45,7 @@ body:
     attributes:
       label: Where the IPSW came from
       options:
-        - LightTouch downloaded it
+        - Chestnut downloaded it
         - I chose my own file
     validations:
       required: true
@@ -63,8 +63,8 @@ body:
     attributes:
       label: What happened
       description: >
-        The step it was on and the error LightTouch showed (paste its text), or how long it sat without progress.
-        Say whether the phone was locked or LightTouch was in the background while it ran.
+        The step it was on and the error Chestnut showed (paste its text), or how long it sat without progress.
+        Say whether the phone was locked or Chestnut was in the background while it ran.
     validations:
       required: true
   - type: textarea
@@ -72,7 +72,7 @@ body:
     attributes:
       label: Logs
       description: Drag the zip from **Save logs** (or Settings › Diagnostics › Export logs) here. It leaves out the IPSW, your files and personal details.
-      placeholder: Drop the LightTouch-logs-....zip file here
+      placeholder: Drop the Chestnut-logs-....zip file here
     validations:
       required: true
   - type: textarea

@@ -23,7 +23,7 @@ import androidx.compose.ui.window.DialogProperties
 
 /**
  * Moving a device to another phone or computer (the core's Transfer.cpp): a device file is a zip with the device's
- * system, data and settings, which LightTouch on Android, Linux, Windows or macOS imports as a new device.
+ * system, data and settings, which Chestnut on Android, Linux, Windows or macOS imports as a new device.
  */
 class TransferState(val title: String, val exporting: Boolean) {
     var phase by mutableStateOf("")

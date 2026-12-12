@@ -13,50 +13,50 @@
       "save": "builds/backend/deps-linux/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2"
     },
     "appimagetool": {
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-1/appimagetool-pinned01.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-1/appimagetool-pinned01.tar.gz",
       "sha256": "483579efe8961d6d07cfb4de8533628eb1c5d860b1360423a51c0d529bb012d7",
       "extract": true
     },
     "desktop-notices": {
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-1/desktop-notices.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-1/desktop-notices.tar.gz",
       "sha256": "a6d53d3df669234ef1c7faad4ff9e8e55d394382cce190ebc61eff3e9d7e2060",
       "extract": true
     },
     "windows-usb-bridge": {
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-1/windows-usb-bridge-services-mobile01.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-1/windows-usb-bridge-services-mobile01.tar.gz",
       "sha256": "cbc725deb4d51bed031a0155bae0aaadcbd619fadc992328753f69a9b8034610",
       "extract": true
     },
     "android-angle": {
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-1/angle-android-arm64-candidate-01.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-1/angle-android-arm64-candidate-01.tar.gz",
       "sha256": "58f164c30529d3ee1e9759dc07ef042b6197af1ee56c25554c2cdc4b32008c17",
       "extract": true
     },
     "android-frontend-notices": {
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-1/frontend-inputs-15.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-1/frontend-inputs-15.tar.gz",
       "sha256": "6434412e8993d70f16743d07336d7f154ccd7bfbc17bf49f458015d45b5937ac",
       "extract": true
     },
     "android-engine-pgo": {
       "comment": "Version 2 (ci-inputs-2): the ci-inputs-1 profile with its paths in the release layout, merged with Epic Citadel on the iPhone 5",
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-2/engine-arm64-pgo-v2.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-2/engine-arm64-pgo-v2.tar.gz",
       "sha256": "13a1a4a45fcc3927f76e294c08234114b6f3c3a735bb1948ad3f127ce812272f",
       "extract": true
     },
     "linux-engine-pgo": {
       "comment": "The Linux engine's GCC 10 profile, version 1 (ci-inputs-3): .gcda files from every board's games, recorded in the release image (LT_LINUX_PGO)",
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-3/engine-linux-gcc10-pgo-v1.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-3/engine-linux-gcc10-pgo-v1.tar.gz",
       "sha256": "3f47537e573c284c1db554b4589ae965f032a8a38e4cc7450fd6bfbd2664f79d",
       "extract": true
     },
     "windows-engine-pgo": {
       "comment": "The Windows engine's MinGW GCC 13 profile, version 1 (ci-inputs-4): .gcda files from every board's games, recorded on a Windows PC, named relative to the build folder (LT_WIN_PGO)",
-      "url": "https://github.com/blake-lucas/LightTouch/releases/download/ci-inputs-4/engine-windows-gcc13-pgo-v1.tar.gz",
+      "url": "https://github.com/blake-lucas/Chestnut/releases/download/ci-inputs-4/engine-windows-gcc13-pgo-v1.tar.gz",
       "sha256": "a906700079cca9a2893bb3ba03332e71574c27d1a7ed88336fdf69c62f1d3ab0",
       "extract": true
     },
     "macos-usb-bridge": {
-      "comment": "The LightTouchMac app, whose usbmuxd (Contents/MacOS/usbmuxd) and the libraries it loads LightTouch.app carries",
+      "comment": "The LightTouchMac app, whose usbmuxd (Contents/MacOS/usbmuxd) and the libraries it loads Chestnut.app carries",
       "url": "https://github.com/samhenrigold/LightTouchMac/releases/download/v1.0-2026.11.16/LightTouchMac-universal.zip",
       "sha256": "35bcf3be007711c113ae6c704acec66efcebe9272092bf18f10050942dc86cbf",
       "save": "LightTouchMac-universal.zip"

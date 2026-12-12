@@ -117,7 +117,7 @@ internal fun formatBytes(bytes: Long): String = when {
 }
 
 /**
- * The Tools page's Info tab: what LightTouch knows about one device (its model and iOS, the hardware it stands for,
+ * The Tools page's Info tab: what Chestnut knows about one device (its model and iOS, the hardware it stands for,
  * the space it takes, from its files) and, while it runs, what iOS itself reports ([live]: rows, or why not).
  * Pulling the page down reads it all again ([onRetry] asks iOS again while it runs).
  */
@@ -163,7 +163,7 @@ internal fun DeviceInfo(device: DeviceSummary, running: Boolean, live: Result<Li
                         }
                     }
                     boardSpecs(device.board)?.let { s ->
-                        Section("Hardware", "As on the real device; LightTouch emulates it, so speed depends on your phone.") {
+                        Section("Hardware", "As on the real device; Chestnut emulates it, so speed depends on your phone.") {
                             Fact("Chip", s.chip)
                             Fact("CPU", s.cpu)
                             Fact("GPU", s.gpu)
@@ -183,7 +183,7 @@ internal fun DeviceInfo(device: DeviceSummary, running: Boolean, live: Result<Li
                             if (u.logBytes > 0) Fact("Engine logs", formatBytes(u.logBytes))
                         }
                     }
-                    Section("LightTouch") {
+                    Section("Chestnut") {
                         f?.toolsSerial?.let { Fact("Guest tools", "Serial $it" + if (f.toolsVerdict == "good") "" else " (${f.toolsVerdict})") }
                         f?.created?.let { created ->
                             Fact("Prepared", runCatching { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)

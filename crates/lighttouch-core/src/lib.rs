@@ -1,4 +1,4 @@
-//! Safe Rust over the shared LightTouch core: the device library, the engine runtime (worker side), the worker
+//! Safe Rust over the shared Chestnut core: the device library, the engine runtime (worker side), the worker
 //! protocol, the shared-memory frame transport and app paths. No UI code lives here.
 pub mod bundle;
 pub mod carrier;
@@ -22,5 +22,5 @@ pub use clock::{
 pub use ffi::{Error, Result, status_name};
 pub use lighttouch_sys as sys;
 
-/// The LightTouch commit this was built from or "unknown".
+/// The Chestnut commit this was built from or "unknown".
 pub const COMMIT: &str = env!("LIGHTTOUCH_COMMIT");

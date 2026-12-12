@@ -74,7 +74,7 @@ impl Converter {
         let library: &'static libloading::Library = Box::leak(Box::new(library));
         // SAFETY: the symbols have the types qemu-ios-media.h declares.
         unsafe {
-            let missing = |_| Error("This build's engine can't convert media; update LightTouch.".into());
+            let missing = |_| Error("This build's engine can't convert media; update Chestnut.".into());
             let api: libloading::Symbol<Api> = library.get(b"qemu_ios_media_api\0").map_err(missing)?;
             if api() < 1 {
                 return Err(Error("This build can't convert media.".into()));
