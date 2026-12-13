@@ -75,6 +75,13 @@ On Linux the window opens on Wayland when the session has it, else X11; `LIGHTTO
 (the app log names it). GNOME's Wayland leaves the title bar to the app, which draws an Adwaita-style one (winit's
 `wayland-csd-adwaita`); KDE Plasma, wlroots compositors and X11 window managers draw their own.
 
+On Windows the window and every device draw with System32's `opengl32.dll`, even when another one sits beside the
+`.exe` (issue 49: a Mesa `opengl32.dll` in a downloads folder put everything on llvmpipe): it is a delay-loaded import
+that `main` loads from System32 first. `LIGHTTOUCH_OPENGL32=PATH` loads that one instead (Mesa on purpose). If the
+process still got a different one, the app log's window GPU line names it and the app says so at startup. When the
+host gives a device no GL context, the engine's reason (`lt_runtime_gl_problem`) is shown as an error instead of a
+silent Apple logo; software renderers (llvmpipe) are accepted on every platform, only slowly.
+
 `LIGHTTOUCH_DATA` overrides the data folder (default `~/.local/share/Chestnut`, `%LOCALAPPDATA%\Chestnut\App`,
 `~/Library/Application Support/Chestnut`); `LIGHTTOUCH_RESOURCES` the bundled resources folder. Settings > Storage
 can keep the devices elsewhere (settings.json's `library`, read by the app and the developer commands alike; logs and
