@@ -44,6 +44,22 @@ touch 1G (1.1–1.1.5) and the original iPhone (1.0–1.0.2, 1.1.1, 1.1.3, 1.1.4
   host plays its codec's PCM at full scale whatever iOS's volume. The iPod touch 1G's (engine `wm8758_headphone_gain`,
   the detect pin) shows how.
 - [ ] iPhone 3GS microphone records silence (the setting attaches the mic only to the A4 devices).
+- [ ] iPhone 5 (iOS 10) launch watchdog. The proposal on dev/issues-66-67 (guest package 61) turns the app watchdogs
+  off where SpringBoard (3.1.3–5.1.1 seen) or backboardd (6.1.6, 7.1.2) names the key (it_prefs' SBNoWatchdogs /
+  BKNoWatchdogs; issues 66 and 67). iOS 10 moved them into FrontBoard, which reads a scale instead:
+  `FBLaunchWatchdogScale` (and `…ScaleOverride`, `FBLaunchWatchdogResumeScale`) in the shared cache. Its domain and
+  reader aren't checked yet; the iPhone 5 is the slowest board on a phone, so it's the one that needs it most.
+- [ ] Guest package updates time out at boot on slow phones. On an Oppo Reno 4 (Snapdragon 720G) the 4G's it_boot gave
+  up on 49 → 52 with -60 (ETIMEDOUT) and kept 49 (issue 66's logs): its pull budget is 10 s + 1 s per 128 KiB (~25 s
+  for the 1.9 MB armv7 pack, engine `contrib/it-boot/it_boot.c`), counted by the installed it_boot, so the fix has to
+  work with old it_boots (a faster host side, or a smaller pack). The attempt ran during the boot the reporter then
+  launched a game in.
+- [ ] Off: a synchronous request in the first ~20 s after iOS's captive probe gives up ("Timed out … assuming online",
+  ~40 s after Wi-Fi joins) can wait out the app's own timeout (Caribbean Zombie's Tapjoy call: 11–14 s, killed at
+  launch 5 of 5 on the Proxmox host when launched right after boot; 2–4 s once settled). The guest sends nothing
+  meanwhile but 10.0.2.3 lookups, answered at once (temporary slirp log), so the wait is inside iOS. Answering the IPv6
+  nameserver too (fec0::3, which the router advertisement names and which Off leaves silent; patch kept in
+  0.0.16/work/issues-66-67/libslirp-restricted-dns-v6.patch, NXDOMAIN on the wire) didn't clearly change it (3 of 5).
 - [ ] Framebuffer fetch on the SGX boards (3G, 3GS, 4G, iPhone 4, iPad): their ES 2 driver listed
   `GL_EXT_shader_framebuffer_fetch`, but the front end offers it only on the iPhone 5 (`GLES_CAP_FRAMEBUFFER_FETCH`,
   engine `contrib/gles-public/opengles.c`). Apps that see it missing take their own non-fetch path, and no A4 app has
