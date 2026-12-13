@@ -38,15 +38,18 @@ pub fn describe(data: &Path, library: &Path) -> Vec<(&'static str, String)> {
     lines
 }
 
-/// The `opengl32.dll` this process loaded, when it isn't Windows' own: Windows looks beside the executable before
-/// System32, so a Mesa `opengl32.dll` left in the folder Chestnut's `.exe` runs from (often Downloads) takes the
-/// graphics card's place for the window and every device, which then draw on the CPU (issue 49). `None` elsewhere,
-/// and before anything loaded OpenGL.
+/// The `opengl32.dll` this process loaded, when it isn't Windows' own and nobody chose it: Windows looks beside the
+/// executable before System32, so a Mesa `opengl32.dll` left in the folder Chestnut's `.exe` runs from (often
+/// Downloads) took the graphics card's place for the window and every device, which then drew on the CPU (issue 49).
+/// `None` elsewhere, before anything loaded OpenGL, and when `LIGHTTOUCH_OPENGL32` chose one on purpose.
 #[cfg(windows)]
 pub fn foreign_opengl() -> Option<std::path::PathBuf> {
     use std::os::windows::ffi::OsStringExt;
     use windows_sys::Win32::System::LibraryLoader::{GetModuleFileNameW, GetModuleHandleW};
     use windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW;
+    if std::env::var_os("LIGHTTOUCH_OPENGL32").is_some() {
+        return None;
+    }
     let name: Vec<u16> = "opengl32.dll\0".encode_utf16().collect();
     let module = unsafe { GetModuleHandleW(name.as_ptr()) };
     if module.is_null() {

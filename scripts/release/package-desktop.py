@@ -264,6 +264,11 @@ def check_imports(binaries):
                      if dll in exports and symbol not in exports[dll])
     if missing:
         raise SystemExit("package-desktop: bundled DLLs don't fit together:\n  " + "\n  ".join(missing))
+    # Issue 49: the app delay-loads opengl32.dll (crates/lighttouch/build.rs) so that main can load System32's first. A
+    # static import binds whatever opengl32.dll sits beside the .exe, a Mesa one in a downloads folder included.
+    static = sorted(symbol for dll, symbol in imports.get("lighttouch.exe", ()) if dll == "opengl32.dll")
+    if static:
+        raise SystemExit("package-desktop: lighttouch.exe imports opengl32.dll statically: " + ", ".join(static))
 
 
 def bundle_dylibs(binaries, frameworks):

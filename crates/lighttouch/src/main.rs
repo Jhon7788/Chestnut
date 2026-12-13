@@ -38,11 +38,14 @@ fn main() {
 #[cfg(windows)]
 fn pin_system_opengl() {
     use std::os::windows::ffi::OsStrExt;
-    use windows_sys::Win32::System::LibraryLoader::{LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW};
+    use windows_sys::Win32::System::LibraryLoader::{
+        LOAD_LIBRARY_SEARCH_SYSTEM32, LOAD_WITH_ALTERED_SEARCH_PATH, LoadLibraryExW,
+    };
     let chosen = std::env::var_os("LIGHTTOUCH_OPENGL32");
     let name = chosen.clone().unwrap_or_else(|| "opengl32.dll".into());
     let wide: Vec<u16> = name.encode_wide().chain(Some(0)).collect();
-    let flags = if chosen.is_some() { 0 } else { LOAD_LIBRARY_SEARCH_SYSTEM32 };
+    // A chosen DLL's own dependencies (Mesa's libglapi.dll) come from its folder, not the executable's.
+    let flags = if chosen.is_some() { LOAD_WITH_ALTERED_SEARCH_PATH } else { LOAD_LIBRARY_SEARCH_SYSTEM32 };
     // A failure leaves the ordinary search to the first use; the window then reports what it got.
     unsafe { LoadLibraryExW(wide.as_ptr(), std::ptr::null_mut(), flags) };
 }
