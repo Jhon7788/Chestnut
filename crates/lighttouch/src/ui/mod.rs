@@ -242,6 +242,11 @@ pub fn run() -> eframe::Result {
         options,
         Box::new(|cc| {
             if let Some(gpu) = gpu_name(cc) {
+                // Which opengl32.dll drew it, when it isn't Windows' own (issue 49): the summary then says why.
+                let gpu = match lighttouch_core::host::foreign_opengl() {
+                    Some(dll) => format!("{gpu}, from {}", dll.display()),
+                    None => gpu,
+                };
                 lighttouch_core::app_log!("window GPU: {gpu}");
                 let _ = GPU.set(gpu);
             }
@@ -291,6 +296,8 @@ fn ready_app(ctx: &egui::Context) -> App {
     let waker: lighttouch_model::Waker = Arc::new(move || ctx.request_repaint());
     let mut model = Model::new(DataDirs::new(lighttouch_core::paths::data_root()), Resources::locate(), waker);
     model.gpu = GPU.get().cloned();
+    // An error, not a 4 s notice: it explains why every device is slow, and what to do.
+    model.error = lighttouch_model::foreign_opengl_warning();
     let mut app = App::new(model);
     devshot::start(&mut app);
     app

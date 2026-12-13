@@ -10,6 +10,8 @@ mod worker;
 
 fn main() {
     #[cfg(windows)]
+    pin_system_opengl();
+    #[cfg(windows)]
     attach_console();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let code = match args.first().map(String::as_str) {
@@ -26,6 +28,23 @@ fn main() {
         },
     };
     std::process::exit(code);
+}
+
+/// Load Windows' own opengl32.dll before anything asks for it by name (issue 49). Windows looks in the executable's
+/// folder first, so a Mesa opengl32.dll beside the .exe (a download folder) replaced the graphics driver for the window
+/// and, through the worker, every device: they drew on the CPU, and an engine that refused software GL left iOS on its
+/// Apple logo. Once a module named opengl32.dll is loaded, every later load by that name gets it: glutin's (delay-loaded,
+/// build.rs) and the engine's. `LIGHTTOUCH_OPENGL32=PATH` loads that one instead, for anyone who wants Mesa on purpose.
+#[cfg(windows)]
+fn pin_system_opengl() {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::System::LibraryLoader::{LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW};
+    let chosen = std::env::var_os("LIGHTTOUCH_OPENGL32");
+    let name = chosen.clone().unwrap_or_else(|| "opengl32.dll".into());
+    let wide: Vec<u16> = name.encode_wide().chain(Some(0)).collect();
+    let flags = if chosen.is_some() { 0 } else { LOAD_LIBRARY_SEARCH_SYSTEM32 };
+    // A failure leaves the ordinary search to the first use; the window then reports what it got.
+    unsafe { LoadLibraryExW(wide.as_ptr(), std::ptr::null_mut(), flags) };
 }
 
 /// Print to the console this was started from, if any, unless output is already redirected (a worker's pipes).

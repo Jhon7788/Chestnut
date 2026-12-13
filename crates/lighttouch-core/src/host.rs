@@ -38,6 +38,39 @@ pub fn describe(data: &Path, library: &Path) -> Vec<(&'static str, String)> {
     lines
 }
 
+/// The `opengl32.dll` this process loaded, when it isn't Windows' own: Windows looks beside the executable before
+/// System32, so a Mesa `opengl32.dll` left in the folder Chestnut's `.exe` runs from (often Downloads) takes the
+/// graphics card's place for the window and every device, which then draw on the CPU (issue 49). `None` elsewhere,
+/// and before anything loaded OpenGL.
+#[cfg(windows)]
+pub fn foreign_opengl() -> Option<std::path::PathBuf> {
+    use std::os::windows::ffi::OsStringExt;
+    use windows_sys::Win32::System::LibraryLoader::{GetModuleFileNameW, GetModuleHandleW};
+    use windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW;
+    let name: Vec<u16> = "opengl32.dll\0".encode_utf16().collect();
+    let module = unsafe { GetModuleHandleW(name.as_ptr()) };
+    if module.is_null() {
+        return None;
+    }
+    let mut path = vec![0u16; 1024];
+    let n = unsafe { GetModuleFileNameW(module, path.as_mut_ptr(), path.len() as u32) } as usize;
+    let mut system = vec![0u16; 1024];
+    let m = unsafe { GetSystemDirectoryW(system.as_mut_ptr(), system.len() as u32) } as usize;
+    if n == 0 || n >= path.len() || m == 0 || m >= system.len() {
+        return None;
+    }
+    let path = std::path::PathBuf::from(std::ffi::OsString::from_wide(&path[..n]));
+    let system = String::from_utf16_lossy(&system[..m]).to_lowercase();
+    let parent = path.parent()?.to_string_lossy().to_lowercase();
+    (parent != system).then_some(path)
+}
+
+/// Not Windows: OpenGL comes from the system's own loader.
+#[cfg(not(windows))]
+pub fn foreign_opengl() -> Option<std::path::PathBuf> {
+    None
+}
+
 fn gib(bytes: u64) -> String {
     format!("{:.1} GiB", bytes as f64 / (1u64 << 30) as f64)
 }

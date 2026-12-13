@@ -523,6 +523,12 @@ unsafe extern "C" {
         error: *mut lt_error,
     ) -> lt_status;
     pub fn lt_runtime_hold_storage_sync(runtime: *mut lt_runtime, hold: c_int, error: *mut lt_error) -> lt_status;
+    pub fn lt_runtime_gl_problem(
+        runtime: *mut lt_runtime,
+        message: *mut c_char,
+        capacity: u32,
+        error: *mut lt_error,
+    ) -> lt_status;
     pub fn lt_runtime_reload_carrier(runtime: *mut lt_runtime, error: *mut lt_error) -> lt_status;
     pub fn lt_runtime_modem(
         runtime: *mut lt_runtime,

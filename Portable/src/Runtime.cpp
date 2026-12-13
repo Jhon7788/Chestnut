@@ -155,6 +155,9 @@ struct Engine {
     bool (*wifi_bssid)(const char *) = nullptr;
     // Optional: the vibration motor (engines before API 2.2 lack it).
     decltype(&qemu_ios_ui_vibrator) vibrator = nullptr;
+    // Optional: why the host gave no GL context (qemu_ios_gles_host_problem; engines before API 2.7 lack it). Typed
+    // here so older headers build.
+    bool (*gl_problem)(char *, size_t) = nullptr;
     void (*storage_sync_hold)(bool) = nullptr;  // qemu_ios_storage_sync_hold; typed here so older headers build
     // Optional: save states (engines before them lack all five).
     decltype(&qemu_ios_state_save) state_save = nullptr;
@@ -258,6 +261,8 @@ struct Engine {
                 gps_fix = nullptr, gps_session = nullptr;
             wifi_bssid = reinterpret_cast<decltype(wifi_bssid)>(lt::os::library_symbol(library, "qemu_ios_ui_wifi_bssid"));
             vibrator = reinterpret_cast<decltype(vibrator)>(lt::os::library_symbol(library, "qemu_ios_ui_vibrator"));
+            gl_problem =
+                reinterpret_cast<decltype(gl_problem)>(lt::os::library_symbol(library, "qemu_ios_gles_host_problem"));
             storage_sync_hold = reinterpret_cast<decltype(storage_sync_hold)>(
                 lt::os::library_symbol(library, "qemu_ios_storage_sync_hold"));
             state_save = reinterpret_cast<decltype(state_save)>(lt::os::library_symbol(library, "qemu_ios_state_save"));
@@ -1253,6 +1258,15 @@ lt_status lt_runtime_vibrator(lt_runtime *r, lt_vibrator_info *out, lt_error *e)
         uint64_t pulses = 0;
         const bool on = r->engine->vibrator(&pulses);
         *out = {sizeof(*out), 1, on ? 1u : 0u, 0, pulses};
+    });
+}
+lt_status lt_runtime_gl_problem(lt_runtime *r, char *message, uint32_t capacity, lt_error *e) {
+    return lt::guard(e, [&] {
+        lt::require(r, "null runtime");
+        lt::require(message && capacity, "no message buffer");
+        message[0] = 0;
+        if (r->engine->gl_problem && !r->engine->gl_problem(message, capacity))
+            message[0] = 0;
     });
 }
 lt_status lt_runtime_hold_storage_sync(lt_runtime *r, int hold, lt_error *e) {

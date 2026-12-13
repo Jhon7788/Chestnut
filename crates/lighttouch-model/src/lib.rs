@@ -279,6 +279,10 @@ impl Model {
             if let Some(error) = session.last_error.take() {
                 self.notice = Some((error, Instant::now()));
             }
+            if let Some(problem) = session.graphics_problem.take() {
+                app_log!("{} can't draw: {problem}", session.name);
+                self.error = Some(graphics_error(&problem));
+            }
         }
         self.tick_states();
         if let Some(session) = &mut self.session {
@@ -1185,4 +1189,47 @@ pub fn usb_args(dirs: &DataDirs, resources: &Resources, record: &str) -> Option<
         app_pairs: info.as_ref().is_some_and(|r| r.board == "n42ap"),
         pairing_seed: info.as_ref().map(|r| r.base_path.join("pairing")).filter(|p| p.is_dir()),
     })
+}
+
+/// The error for a device whose screen this computer's graphics can't draw (issue 49): the engine's reason, and what
+/// to do about it.
+fn graphics_error(problem: &str) -> String {
+    let advice = match lighttouch_core::host::foreign_opengl() {
+        Some(dll) => format!(
+            "An opengl32.dll beside Chestnut's .exe replaces your graphics card's driver: move the .exe into a folder \
+             of its own, then open it again ({}).",
+            dll.display()
+        ),
+        None => "Updating the graphics driver may help.".into(),
+    };
+    format!(
+        "This computer's graphics can't draw the device's screen, so iOS may stay on its Apple logo: {problem}. {advice}"
+    )
+}
+
+/// What the app says at startup when Windows gave it an `opengl32.dll` other than its own (issue 49).
+pub fn foreign_opengl_warning() -> Option<String> {
+    lighttouch_core::host::foreign_opengl().map(|dll| {
+        format!(
+            "Devices run slowly: an opengl32.dll beside Chestnut's .exe replaces your graphics card's driver. Move the \
+             .exe into a folder of its own, then open it again ({}).",
+            dll.display()
+        )
+    })
+}
+
+#[cfg(test)]
+mod graphics_tests {
+    use super::*;
+    use lighttouch_core::protocol::Event;
+
+    #[test]
+    fn the_engine_s_graphics_problem_reaches_the_player_as_an_error() {
+        let reason = "llvmpipe offers OpenGL 1.4; the emulated graphics need OpenGL 2.1 with framebuffer objects";
+        let line = Event::Graphics { message: reason.into() }.to_line();
+        let Some(Event::Graphics { message }) = Event::parse(line.trim_end()) else { panic!("{line}") };
+        let error = graphics_error(&message);
+        assert!(error.starts_with("This computer's graphics can't draw the device's screen"), "{error}");
+        assert!(error.contains(reason), "{error}");
+    }
 }

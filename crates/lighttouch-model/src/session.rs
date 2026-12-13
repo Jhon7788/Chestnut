@@ -79,6 +79,9 @@ pub struct Session {
     pub last_error: Option<String>,
     /// Why typed text was refused (no text field has focus, iOS is locked, ...); cleared by the next typing.
     pub typing_problem: Option<String>,
+    /// Why the computer's graphics can't draw the guest (from the engine, once), for an error the player must see:
+    /// without it iOS sits on its Apple logo.
+    pub graphics_problem: Option<String>,
     /// The host keyboard is plugged into the guest as a USB keyboard (asked for; iOS enumerates it a moment later).
     usb_keyboard: bool,
     /// The logs folder, whose `engine` log (docs/LOGS.md) holds what the worker and the engine printed.
@@ -295,6 +298,7 @@ impl Session {
             frontmost: None,
             frontmost_watched: None,
             typing_problem: None,
+            graphics_problem: None,
             usb_keyboard: false,
             last_motion: None,
             last_acceleration: None,
@@ -454,6 +458,7 @@ impl Session {
                     }
                 }
             }
+            Event::Graphics { message } => self.graphics_problem = Some(message),
             Event::InputRejected { message } => self.last_error = Some(message),
             Event::Typing { message } => self.typing_problem = Some(message),
             Event::GuestResult { state, status, output, .. } if self.frontmost_asked.is_some() => {

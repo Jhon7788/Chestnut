@@ -460,6 +460,10 @@ typedef struct {
     uint64_t pulses;
 } lt_vibrator_info;
 lt_status lt_runtime_vibrator(lt_runtime *, lt_vibrator_info *, lt_error *);
+/* Why the host's graphics can't draw the guest, a sentence for the user naming the renderer and what it lacks; an empty
+ * string while nothing failed (and from engines before API 2.7). Without a host GL context iOS's own drawing fails, so
+ * newer iOS sits on its Apple logo. Kept from the first failure; any thread. */
+lt_status lt_runtime_gl_problem(lt_runtime *, char *message, uint32_t capacity, lt_error *);
 /* Holds (hold != 0) or releases the engine's periodic sync of the device's storage to the host disk, around an app
  * install: the sync made the guest's writes wait, and an install cut short is lost anyway. Holds nest; stopping the
  * device still syncs everything. Engines without the hook ignore it. Any thread. */

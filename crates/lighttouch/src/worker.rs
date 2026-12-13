@@ -352,6 +352,7 @@ fn run(
     // then.
     let mut shutdown_asked: Option<Instant> = None;
     let mut last_status: Option<(StatusEvent, Instant)> = None;
+    let mut gl_problem_sent = false;
     let mut reported_input = 0u64;
     // Motion samples sent and turned away, noted in the log every 10 s while they flow (errors aren't events: the
     // stream drops them), so a session log shows whether tilt reached the engine.
@@ -624,6 +625,15 @@ fn run(
         if changed {
             let _ = events.send(Event::Status(event));
             last_status = Some((event, Instant::now()));
+        }
+        // Once: without a host GL context the guest's screen stays on its Apple logo (issue 49), so say why.
+        if !gl_problem_sent
+            && changed
+            && let Ok(Some(message)) = runtime.gl_problem()
+        {
+            gl_problem_sent = true;
+            eprintln!("graphics: {message}");
+            let _ = events.send(Event::Graphics { message });
         }
 
         if stopping_since.is_some() && shutdown_asked.is_none() && diagnostics.shutdown_route != 0 {

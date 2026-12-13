@@ -212,6 +212,11 @@ pub enum Event {
         command: String,
         message: String,
     },
+    /// The host's graphics can't draw the guest (a sentence for the user); sent once. The session goes on, but iOS
+    /// newer than 6 stays on its Apple logo without it.
+    Graphics {
+        message: String,
+    },
     /// The newest touch batch was rejected and every contact released.
     InputRejected {
         message: String,

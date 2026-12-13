@@ -35,3 +35,6 @@ the observations array and shared native ABI are unchanged. This flag describes
 configuration, not actual accounting output or genuine iOS scheduler usage.
 Ordinary workers never call this setter and report false. Release builds refuse
 the operation without setting the environment.
+
+Index18 is `lt_runtime_gl_problem`'s sentence (why the host GL can't draw the guest), empty while nothing failed or
+from engines before API 2.7. EngineService shows it as the session's error when no other error is pending.

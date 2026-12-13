@@ -359,7 +359,10 @@ class EngineService : Service() {
                 shutdown.dirty?.let { putBoolean("nativeStateDirty", it) }
                 shutdown.storageFailed?.let { putBoolean("nativeStorageFailed", it) }
                 shutdown.engineExit?.let { putInt("nativeEngineExit", it) }
-                putString("error", error.ifEmpty { audioError })
+                // Without a host GL context iOS's own drawing fails and newer iOS sits on its Apple logo (issue 49).
+                val graphics = s.getOrElse(18) { "" }.takeIf { it.isNotEmpty() }
+                    ?.let { "This phone's graphics can't draw the device's screen, so iOS may stay on its Apple logo: $it." }.orEmpty()
+                putString("error", error.ifEmpty { graphics }.ifEmpty { audioError })
                 putInt("pid", Process.myPid())
                 putInt("uid", Process.myUid())
                 putString("usbMuxSocket", usb.muxSocket ?: "")

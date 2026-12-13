@@ -532,6 +532,14 @@ impl Runtime {
         self.call(|r, e| unsafe { sys::lt_runtime_hold_storage_sync(r, hold as std::os::raw::c_int, e) })
     }
 
+    /// Why the host's graphics can't draw the guest (a sentence for the user), or `None` while nothing failed.
+    pub fn gl_problem(&self) -> Result<Option<String>> {
+        let mut buffer = vec![0 as std::ffi::c_char; 512];
+        self.call(|r, e| unsafe { sys::lt_runtime_gl_problem(r, buffer.as_mut_ptr(), buffer.len() as u32, e) })?;
+        let message = chars(&buffer);
+        Ok((!message.is_empty()).then_some(message))
+    }
+
     pub fn reload_carrier(&self) -> Result<()> {
         self.call(|r, e| unsafe { sys::lt_runtime_reload_carrier(r, e) })
     }
