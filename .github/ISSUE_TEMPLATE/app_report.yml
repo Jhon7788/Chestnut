@@ -35,7 +35,7 @@ body:
     id: version
     attributes:
       label: Chestnut version
-      description: From Settings › About, or the release you downloaded (for example "v0.0.15").
+      description: From Settings › About, or the release you downloaded (for example "v0.0.16").
     validations:
       required: true
   - type: dropdown

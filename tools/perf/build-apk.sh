@@ -15,7 +15,7 @@ cd "$SRC/Android"
   -PportableDir=$SRC/Portable -PqemuSource=/home/blake/git-projects/qemu-ios \
   -PengineRoot=$ENGINE -PengineNoticeArm64=$ENGINE/arm64-v8a/notices -PfirmwareKitDir=$SRC/build/firmwarekit/android \
   -PappServiceDir=$SRC/build/appservice/android \
-  -PsourceRevision=$(git -C $SRC rev-parse HEAD) -PsourceReference=https://github.com/blake-lucas/LightTouch/tree/dev/perf \
+  -PsourceRevision=$(git -C $SRC rev-parse HEAD) -PsourceReference=https://github.com/blake-lucas/Chestnut/tree/dev/perf \
   -PbuildRoot=$P/apk/gradle-build \
   -PmobileServicesArm64=$W/mobile-android/arm64-v8a \
   -PfrontendNotices=$W/product/frontend-inputs-15 -PfrontendNoticesSha256=88918185b1a3ba3ea1b4c910c8b7dde56391597574f53824a160fef45d2b76a7 \

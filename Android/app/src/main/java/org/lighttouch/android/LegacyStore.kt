@@ -77,7 +77,7 @@ data class StoreCopy(val ipaId: Int, val version: String, val size: Long?, val m
 object LegacyStore {
     private const val BASE = "https://legacystore.app"
     // Still LightTouch's name from before the rename, until Legacy Store says it keys nothing on it.
-    private val USER_AGENT = "LightTouchAndroid/${BuildConfig.VERSION_NAME} (+https://github.com/blake-lucas/LightTouch)"
+    private val USER_AGENT = "LightTouchAndroid/${BuildConfig.VERSION_NAME} (+https://github.com/blake-lucas/Chestnut)"
     private const val JSON_LIMIT = 8 shl 20
     private const val DOWNLOAD_LIMIT = 2L shl 30
     /** Archived copies whose executable is cut short (no device can load it), each with an intact copy of the same version. */
